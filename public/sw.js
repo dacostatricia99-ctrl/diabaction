@@ -1,6 +1,6 @@
 /* Service worker Diabaction Congo — offline partiel & faible bande passante.
    Stratégies : voir docs/01-architecture-technique.md §3. */
-const VERSION = "v2";
+const VERSION = "v3";
 const SHELL_CACHE = `shell-${VERSION}`;
 const RUNTIME_CACHE = `runtime-${VERSION}`;
 const TILE_CACHE = `tiles-${VERSION}`;
