@@ -5,7 +5,7 @@ import { PERMISSIONS } from "@/lib/rbac";
 import { Icon } from "@/components/ui/Icon";
 import { findCenter, contact } from "@/data/demo";
 import { getMembership, membershipStatusLabels } from "@/data/space";
-import { fullDate, telLink, whatsappLink } from "@/lib/format";
+import { fullDate, telLink, whatsappLink, mailLink } from "@/lib/format";
 
 export const metadata: Metadata = { title: "Mon adhésion" };
 
@@ -60,15 +60,22 @@ export default async function MembreAdhesionPage() {
       <section className="card mt-4 p-5">
         <h3 className="font-bold text-ink">{renewSoon ? "Renouveler ma cotisation" : "Renouvellement"}</h3>
         <p className="mt-1 text-sm text-ink/70">
-          Le renouvellement de la cotisation, à tarif solidaire, s'effectue auprès de votre centre de
-          rattachement ou de l'association.
+          Le renouvellement de la cotisation ({contact.membershipFee.toLowerCase()}) s'effectue auprès
+          de votre centre de rattachement ou de l'association.
         </p>
         <div className="mt-3 flex flex-wrap gap-2">
-          <a href={telLink(contact.phone)} className="btn-primary">
-            <Icon name="phone" width={18} height={18} /> Appeler
-          </a>
-          <a href={whatsappLink(contact.whatsapp)} className="btn-outline" target="_blank" rel="noopener noreferrer">
-            <Icon name="whatsapp" width={18} height={18} /> WhatsApp
+          {contact.phone && (
+            <a href={telLink(contact.phone)} className="btn-primary">
+              <Icon name="phone" width={18} height={18} /> Appeler
+            </a>
+          )}
+          {contact.whatsapp && (
+            <a href={whatsappLink(contact.whatsapp)} className="btn-outline" target="_blank" rel="noopener noreferrer">
+              <Icon name="whatsapp" width={18} height={18} /> WhatsApp
+            </a>
+          )}
+          <a href={mailLink(contact.email)} className={contact.phone ? "btn-outline" : "btn-primary"}>
+            <Icon name="mail" width={18} height={18} /> Écrire un email
           </a>
         </div>
       </section>

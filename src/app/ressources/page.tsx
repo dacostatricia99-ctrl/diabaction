@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { RiskTestBanner } from "@/components/resources/RiskTestBanner";
+import { ExternalLinks } from "@/components/resources/ExternalLinks";
 import { ResourcesExplorer } from "./ResourcesExplorer";
 
 export const metadata: Metadata = {
@@ -15,8 +17,10 @@ export default function RessourcesPage() {
         title="Ressources & conseils"
         subtitle="S'informer pour mieux vivre avec le diabète. Certaines ressources sont disponibles hors ligne."
       />
-      <div className="container-page py-8">
+      <div className="container-page space-y-8 py-8">
+        <RiskTestBanner />
         <ResourcesExplorer />
+        <ExternalLinks />
       </div>
     </>
   );

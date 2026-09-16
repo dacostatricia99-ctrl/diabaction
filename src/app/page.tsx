@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Icon } from "@/components/ui/Icon";
 import { ActionCards } from "@/components/home/ActionCards";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { RiskTestBanner } from "@/components/resources/RiskTestBanner";
 import { CenterCard } from "@/components/cards/CenterCard";
 import { EventRow } from "@/components/cards/EventRow";
 import { ProductCard } from "@/components/cards/ProductCard";
@@ -72,6 +73,11 @@ export default async function HomePage() {
       {/* 4 ACTIONS PRIORITAIRES */}
       <section className="container-page -mt-2 py-6">
         <ActionCards />
+      </section>
+
+      {/* TEST DE RISQUE (FID) */}
+      <section className="container-page py-2">
+        <RiskTestBanner />
       </section>
 
       {/* 3 COLONNES */}

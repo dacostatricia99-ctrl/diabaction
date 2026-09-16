@@ -4,7 +4,7 @@ import { Icon } from "@/components/ui/Icon";
 import { telLink, whatsappLink, directionsLink } from "@/lib/format";
 
 type Props = {
-  phone: string;
+  phone?: string;
   whatsapp?: string;
   lat?: number;
   lng?: number;
@@ -32,10 +32,12 @@ export function ContactActions({ phone, whatsapp, lat, lng, shareTitle, compact 
 
   return (
     <div className={`flex flex-wrap gap-2 ${compact ? "" : "w-full"}`}>
-      <a href={telLink(phone)} className={`${base}`} aria-label="Appeler">
-        <Icon name="phone" width={18} height={18} />
-        {!compact && "Appeler"}
-      </a>
+      {phone && (
+        <a href={telLink(phone)} className={`${base}`} aria-label="Appeler">
+          <Icon name="phone" width={18} height={18} />
+          {!compact && "Appeler"}
+        </a>
+      )}
       {whatsapp && (
         <a
           href={whatsappLink(whatsapp)}

@@ -38,7 +38,7 @@ export default function EventDetailPage({ params }: { params: { slug: string } }
             <Info icon="map-pin" label="Lieu">{event.locationLabel}</Info>
             <Info icon="users" label="Organisateur">{event.organizer}</Info>
             {event.capacity && <Info icon="users" label="Capacité">{event.capacity} personnes</Info>}
-            <Info icon="phone" label="Téléphone">{event.phone}</Info>
+            {event.phone && <Info icon="phone" label="Téléphone">{event.phone}</Info>}
           </dl>
         </div>
 

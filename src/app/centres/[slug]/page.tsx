@@ -41,8 +41,8 @@ export default function CenterDetailPage({ params }: { params: { slug: string } 
           <dl className="mt-6 grid gap-4 sm:grid-cols-2">
             <Info icon="map-pin" label="Adresse">{center.address}</Info>
             <Info icon="clock" label="Horaires">{center.hours}</Info>
-            <Info icon="phone" label="Téléphone">{center.phone}</Info>
-            <Info icon="mail" label="Email">{center.email}</Info>
+            {center.phone && <Info icon="phone" label="Téléphone">{center.phone}</Info>}
+            {center.email && <Info icon="mail" label="Email">{center.email}</Info>}
           </dl>
 
           <section className="mt-6">
@@ -95,7 +95,7 @@ export default function CenterDetailPage({ params }: { params: { slug: string } 
               <Icon name="map-pin" width={32} height={32} />
             </div>
             <p className="mt-2 text-xs text-ink/50">
-              Coordonnées : {center.lat.toFixed(4)}, {center.lng.toFixed(4)}
+              Coordonnées approximatives : {center.lat.toFixed(4)}, {center.lng.toFixed(4)}
             </p>
           </div>
         </aside>

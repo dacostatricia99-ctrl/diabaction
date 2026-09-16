@@ -40,16 +40,20 @@ export function Footer() {
         <div>
           <h2 className="text-sm font-bold text-ink">Nous contacter</h2>
           <ul className="mt-3 space-y-2 text-sm text-ink/70">
-            <li>
-              <a href={telLink(contact.phone)} className="inline-flex items-center gap-2 hover:text-primary">
-                <Icon name="phone" width={16} height={16} /> {contact.phone}
-              </a>
-            </li>
-            <li>
-              <a href={whatsappLink(contact.whatsapp)} className="inline-flex items-center gap-2 hover:text-primary">
-                <Icon name="whatsapp" width={16} height={16} /> WhatsApp
-              </a>
-            </li>
+            {contact.phone && (
+              <li>
+                <a href={telLink(contact.phone)} className="inline-flex items-center gap-2 hover:text-primary">
+                  <Icon name="phone" width={16} height={16} /> {contact.phone}
+                </a>
+              </li>
+            )}
+            {contact.whatsapp && (
+              <li>
+                <a href={whatsappLink(contact.whatsapp)} className="inline-flex items-center gap-2 hover:text-primary">
+                  <Icon name="whatsapp" width={16} height={16} /> WhatsApp
+                </a>
+              </li>
+            )}
             <li>
               <a href={mailLink(contact.email)} className="inline-flex items-center gap-2 hover:text-primary">
                 <Icon name="mail" width={16} height={16} /> {contact.email}

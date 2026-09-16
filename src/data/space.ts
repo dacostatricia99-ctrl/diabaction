@@ -37,7 +37,7 @@ const memberships: Record<string, Membership> = {
     since: "2024-02-10",
     validUntil: "2026-12-31",
     tier: "Adhésion individuelle — cotisation à tarif solidaire",
-    preferredCenter: "centre-diabetologie-brazzaville",
+    preferredCenter: "diabcare-brazzaville",
   },
 };
 
@@ -60,7 +60,7 @@ export function getMembership(userId: string): Membership {
       since: new Date().toISOString().slice(0, 10),
       validUntil: new Date().toISOString().slice(0, 10),
       tier: "Adhésion individuelle — cotisation à tarif solidaire",
-      preferredCenter: "centre-diabetologie-brazzaville",
+      preferredCenter: "diabcare-brazzaville",
     }
   );
 }
