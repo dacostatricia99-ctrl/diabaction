@@ -13,8 +13,13 @@ export type SessionUser = {
 };
 
 function secret() {
-  const s = process.env.AUTH_SECRET || "dev-secret-change-me-please-32chars-min";
-  return new TextEncoder().encode(s);
+  const s = process.env.AUTH_SECRET;
+  // En production, jamais de secret par défaut : il est public (dépôt) et
+  // permettrait de forger une session.
+  if (!s && process.env.NODE_ENV === "production") {
+    throw new Error("AUTH_SECRET manquant : sessions désactivées.");
+  }
+  return new TextEncoder().encode(s || "dev-secret-change-me-please-32chars-min");
 }
 
 /** Signe un jeton de session (JWT HS256) — compatible Node et Edge. */

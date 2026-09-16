@@ -1,5 +1,8 @@
 // Seed — RBAC + référentiels + données de démonstration.
 // Exécution : npm run prisma:seed (nécessite DATABASE_URL + base migrée).
+// Production : npm run prisma:seed -- --prod → sans comptes démo (mots de passe
+// publics), ni faux indicateurs, demandes d'adhésion ou partenaires.
+// Le super-admin se crée ensuite avec : npm run admin:create -- <email>
 import { PrismaClient } from "@prisma/client";
 import {
   ROLES,
@@ -222,15 +225,19 @@ async function seedPartners() {
   console.log(`✓ Partenaires: ${partners.length}`);
 }
 
+const PROD = process.argv.includes("--prod");
+
 async function main() {
   await seedRbac();
-  await seedUsersAndRoles();
+  if (!PROD) await seedUsersAndRoles();
   await seedGeoAndCenters();
   await seedEvents();
   await seedResources();
   await seedProgram();
-  await seedMetricsAndRequests();
-  await seedPartners();
+  if (!PROD) {
+    await seedMetricsAndRequests();
+    await seedPartners();
+  }
   console.log("✓ Seed terminé.");
 }
 

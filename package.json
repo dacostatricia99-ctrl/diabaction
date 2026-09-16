@@ -13,6 +13,7 @@
     "prisma:generate": "prisma generate",
     "prisma:migrate": "prisma migrate dev",
     "prisma:seed": "tsx prisma/seed.ts",
+    "admin:create": "tsx prisma/create-admin.ts",
     "db:up": "docker compose up -d",
     "db:down": "docker compose down",
     "db:setup": "prisma migrate dev --name init && tsx prisma/seed.ts"

@@ -96,8 +96,9 @@ L'app se déploie comme un conteneur Docker + une base PostgreSQL managée. Le s
 | Variable | Rôle |
 |---|---|
 | `DB_ENABLED=true` | active la persistance (sinon repli démo) |
-| `DATABASE_URL` | connexion PostgreSQL |
-| `AUTH_SECRET` | secret de session (`openssl rand -base64 32`) |
+| `DATABASE_URL` | connexion PostgreSQL (Supabase : pooler port 6543 + `?pgbouncer=true&connection_limit=1`) |
+| `DIRECT_URL` | connexion directe pour les migrations (Supabase : pooler port 5432) |
+| `AUTH_SECRET` | secret de session (`openssl rand -base64 32`) — **obligatoire** : sans lui, aucune connexion possible en prod |
 | `NEXT_PUBLIC_VAPID_PUBLIC_KEY` | clé publique push — **build-arg** (inlinée au build) |
 | `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT` | clés/contact push (runtime) |
 
@@ -106,7 +107,7 @@ L'app se déploie comme un conteneur Docker + une base PostgreSQL managée. Le s
 ```bash
 docker build --build-arg NEXT_PUBLIC_VAPID_PUBLIC_KEY=xxx -t diabaction .
 docker run -p 3000:3000 \
-  -e DB_ENABLED=true -e DATABASE_URL=... -e AUTH_SECRET=... \
+  -e DB_ENABLED=true -e DATABASE_URL=... -e DIRECT_URL=... -e AUTH_SECRET=... \
   -e VAPID_PRIVATE_KEY=... -e VAPID_SUBJECT=mailto:contact@diabaction.cg \
   diabaction
 ```
@@ -116,8 +117,18 @@ Au démarrage, l'entrypoint applique les migrations (`prisma migrate deploy`) pu
 **Render** : le fichier [`render.yaml`](render.yaml) crée le service web + la base en un clic
 (*New → Blueprint*). Renseigner ensuite les secrets push dans le dashboard.
 
-> Avant la mise en ligne : régénérer `AUTH_SECRET` et les clés VAPID, et **changer les mots de
-> passe de démonstration** (table `users` / seed).
+**Vercel + Supabase** (déploiement actuel, https://diabaction.com, région `fra1` via
+[`vercel.json`](vercel.json)) : base Supabase en région Frankfurt, variables ci-dessus dans
+Vercel, puis depuis un poste disposant des variables de prod :
+
+```bash
+npx prisma migrate deploy                 # applique les migrations
+npm run prisma:seed -- --prod             # RBAC + contenus, SANS comptes démo
+npm run admin:create -- <email>           # super-admin (mot de passe saisi masqué)
+```
+
+> En production, ne jamais lancer le seed sans `--prod` : il créerait les comptes de
+> démonstration dont les mots de passe sont publics.
 
 ## Sommaire du dossier
 
