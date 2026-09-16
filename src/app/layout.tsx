@@ -11,7 +11,7 @@ const description =
   "Ensemble contre le diabète en République du Congo : trouvez un centre, les dépistages, le programme enfants, les produits à tarif solidaire et des ressources.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://diabaction.cg"),
+  metadataBase: new URL("https://diabaction.com"),
   title: {
     default: `${siteName} — Ensemble contre le diabète au Congo`,
     template: `%s — ${siteName}`,
