@@ -1,12 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { resources, resourceCategoryLabels, type ResourceCategory } from "@/data/demo";
+import { resourceCategoryLabels, type Resource, type ResourceCategory } from "@/data/demo";
 import { ResourceCard } from "@/components/cards/ResourceCard";
 
 const ALL = "Toutes";
 
-export function ResourcesExplorer() {
+export function ResourcesExplorer({ resources }: { resources: Resource[] }) {
   const [category, setCategory] = useState<string>(ALL);
   const categories = [ALL, ...Array.from(new Set(resources.map((r) => r.category)))];
   const results = category === ALL ? resources : resources.filter((r) => r.category === category);

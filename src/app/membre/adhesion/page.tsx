@@ -3,7 +3,8 @@ import Link from "next/link";
 import { requirePermission } from "@/lib/auth/guards";
 import { PERMISSIONS } from "@/lib/rbac";
 import { Icon } from "@/components/ui/Icon";
-import { findCenter, contact } from "@/data/demo";
+import { contact } from "@/data/demo";
+import { getCenter } from "@/lib/repo/centers";
 import { getMembership, membershipStatusLabels } from "@/data/space";
 import { fullDate, telLink, whatsappLink, mailLink } from "@/lib/format";
 
@@ -12,7 +13,7 @@ export const metadata: Metadata = { title: "Mon adhésion" };
 export default async function MembreAdhesionPage() {
   const user = await requirePermission(PERMISSIONS.MEMBERSHIP_STATUS_VIEW, "/membre");
   const membership = getMembership(user.id);
-  const center = findCenter(membership.preferredCenter);
+  const center = await getCenter(membership.preferredCenter);
   const renewSoon = membership.status === "a_renouveler" || membership.status === "expiree";
 
   return (

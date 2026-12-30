@@ -6,10 +6,12 @@ import { EventRow } from "@/components/cards/EventRow";
 
 const ALL = "Tous";
 
-export function EventsExplorer({ events }: { events: EventItem[] }) {
+export function EventsExplorer({ upcoming, past }: { upcoming: EventItem[]; past: EventItem[] }) {
   const [type, setType] = useState<string>(ALL);
-  const types = [ALL, ...Array.from(new Set(events.map((e) => e.type)))];
-  const results = type === ALL ? events : events.filter((e) => e.type === type);
+  const types = [ALL, ...Array.from(new Set([...upcoming, ...past].map((e) => e.type)))];
+  const matches = (e: EventItem) => type === ALL || e.type === type;
+  const next = upcoming.filter(matches);
+  const previous = past.filter(matches);
 
   return (
     <div>
@@ -29,11 +31,22 @@ export function EventsExplorer({ events }: { events: EventItem[] }) {
       </div>
 
       <div className="card divide-y divide-line px-5">
-        {results.map((e) => (
+        {next.map((e) => (
           <EventRow key={e.slug} event={e} />
         ))}
-        {results.length === 0 && <p className="py-6 text-center text-ink/60">Aucun événement.</p>}
+        {next.length === 0 && <p className="py-6 text-center text-ink/60">Aucun événement à venir pour le moment.</p>}
       </div>
+
+      {previous.length > 0 && (
+        <section className="mt-8">
+          <h2 className="mb-3 text-lg font-extrabold text-ink">Événements passés</h2>
+          <div className="card divide-y divide-line px-5">
+            {previous.map((e) => (
+              <EventRow key={e.slug} event={e} past />
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   );
 }

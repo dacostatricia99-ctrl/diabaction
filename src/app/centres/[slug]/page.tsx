@@ -1,24 +1,30 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { centers, findCenter, findProduct, productStatusLabels } from "@/data/demo";
+import { productStatusLabels } from "@/data/demo";
+import { getCenter, listCenters } from "@/lib/repo/centers";
+import { listProducts } from "@/lib/repo/products";
 import { Icon } from "@/components/ui/Icon";
 import { CoverageBadge, OpenBadge } from "@/components/ui/Badges";
 import { ContactActions } from "@/components/ui/ContactActions";
 
-export function generateStaticParams() {
-  return centers.map((c) => ({ slug: c.slug }));
+// Rafraîchi à chaque écriture admin (publishChange) ; délai de secours sinon.
+export const revalidate = 300;
+
+export async function generateStaticParams() {
+  return (await listCenters()).map((c) => ({ slug: c.slug }));
 }
 
-export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
-  const center = findCenter(params.slug);
+export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
+  const center = await getCenter(params.slug);
   if (!center) return { title: "Centre introuvable" };
   return { title: center.name, description: center.description };
 }
 
-export default function CenterDetailPage({ params }: { params: { slug: string } }) {
-  const center = findCenter(params.slug);
+export default async function CenterDetailPage({ params }: { params: { slug: string } }) {
+  const center = await getCenter(params.slug);
   if (!center) notFound();
+  const products = (await listProducts()).filter((p) => center.products.includes(p.slug));
 
   return (
     <div className="container-page py-8">
@@ -40,7 +46,7 @@ export default function CenterDetailPage({ params }: { params: { slug: string } 
 
           <dl className="mt-6 grid gap-4 sm:grid-cols-2">
             <Info icon="map-pin" label="Adresse">{center.address}</Info>
-            <Info icon="clock" label="Horaires">{center.hours}</Info>
+            {center.hours && <Info icon="clock" label="Horaires">{center.hours}</Info>}
             {center.phone && <Info icon="phone" label="Téléphone">{center.phone}</Info>}
             {center.email && <Info icon="mail" label="Email">{center.email}</Info>}
           </dl>
@@ -56,22 +62,18 @@ export default function CenterDetailPage({ params }: { params: { slug: string } 
             </ul>
           </section>
 
-          {center.products.length > 0 && (
+          {products.length > 0 && (
             <section className="mt-6">
               <h2 className="text-lg font-bold text-ink">Produits à tarif solidaire</h2>
               <ul className="mt-3 space-y-2">
-                {center.products.map((slug) => {
-                  const p = findProduct(slug);
-                  if (!p) return null;
-                  return (
-                    <li key={slug} className="flex items-center justify-between gap-3 rounded-lg border border-line px-3 py-2">
+                {products.map((p) => (
+                    <li key={p.slug} className="flex items-center justify-between gap-3 rounded-lg border border-line px-3 py-2">
                       <Link href={`/produits/${p.slug}`} className="font-medium text-ink hover:text-primary">
                         {p.name}
                       </Link>
                       <span className="badge-muted">{productStatusLabels[p.status]}</span>
                     </li>
-                  );
-                })}
+                ))}
               </ul>
             </section>
           )}

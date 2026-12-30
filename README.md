@@ -43,7 +43,11 @@ DB_ENABLED=true npm run dev
 
 À partir de là, tout devient **persistant** : CRUD des contenus, indicateurs, partenaires,
 abonnements push, et le **journal d'audit** (table `audit_logs`). Les repositories
-(`src/lib/repo/*`) basculent automatiquement sur la base ; en cas d'erreur DB, repli sur la démo.
+(`src/lib/repo/*`) basculent automatiquement sur la base ; en cas d'erreur DB, l'erreur remonte
+(pas de repli sur la démo) ; les pages publiques déjà en cache restent servies.
+
+Les pages publiques sont mises en cache et rafraîchies à chaque écriture admin (`src/lib/publish.ts`).
+Le build les lit en base si `DB_ENABLED=true` : **appliquer les migrations avant de déployer**, sinon il échoue.
 
 > Sur une base déjà créée sans historique de migration, utiliser plutôt `npm run db:setup`.
 > Pour repartir de zéro (drop + migrations + seed) : `npx prisma migrate reset`.

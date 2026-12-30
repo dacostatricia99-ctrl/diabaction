@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { guardApi } from "@/lib/auth/apiGuard";
 import { PERMISSIONS } from "@/lib/rbac";
 import { addAuditLog } from "@/lib/audit";
+import { publishChange } from "@/lib/publish";
 import { updateProduct } from "@/lib/repo/products";
 import { parseProductInput } from "@/lib/repo/parse";
 
@@ -19,8 +20,9 @@ export async function PUT(req: Request, { params }: { params: { id: string } }) 
   const parsed = parseProductInput(body);
   if ("error" in parsed) return NextResponse.json({ data: null, error: parsed.error }, { status: 400 });
 
-  const ok = await updateProduct(params.id, parsed.input);
-  if (!ok) return NextResponse.json({ data: null, error: "Produit introuvable." }, { status: 404 });
+  const change = await publishChange(() => updateProduct(params.id, parsed.input));
+  if ("response" in change) return change.response;
+  if (!change.result) return NextResponse.json({ data: null, error: "Produit introuvable." }, { status: 404 });
 
   await addAuditLog({
     actorId: guard.user.id,

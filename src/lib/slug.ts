@@ -17,3 +17,12 @@ export function uniqueSlug(base: string, existing: string[]): string {
   while (existing.includes(`${slug}-${n}`)) n++;
   return `${slug}-${n}`;
 }
+
+/** Slug unique en base. `find` renvoie les slugs existants (archives comprises) commençant par le préfixe. */
+export async function uniqueDbSlug(
+  base: string,
+  find: (prefix: string) => Promise<{ slug: string }[]>
+): Promise<string> {
+  const rows = await find(slugify(base) || "element");
+  return uniqueSlug(base, rows.map((r) => r.slug));
+}

@@ -2,14 +2,14 @@ import Link from "next/link";
 import { requirePermission } from "@/lib/auth/guards";
 import { PERMISSIONS } from "@/lib/rbac";
 import { Icon } from "@/components/ui/Icon";
-import { findCenter } from "@/data/demo";
+import { getCenter } from "@/lib/repo/centers";
 import { getMembership, membershipStatusLabels } from "@/data/space";
 import { fullDate } from "@/lib/format";
 
 export default async function MembreHome() {
   const user = await requirePermission(PERMISSIONS.MEMBERSHIP_STATUS_VIEW, "/membre");
   const membership = getMembership(user.id);
-  const center = findCenter(membership.preferredCenter);
+  const center = await getCenter(membership.preferredCenter);
 
   const statusTone =
     membership.status === "active"

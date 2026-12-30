@@ -108,7 +108,7 @@ async function seedGeoAndCenters() {
       update: {},
       create: {
         slug: p.slug, name: p.name, category: p.category, description: p.description,
-        status: p.status, accessConditions: p.accessConditions, memberBenefit: p.memberBenefit,
+        status: p.status, priceLabel: p.indicativePrice, accessConditions: p.accessConditions, memberBenefit: p.memberBenefit,
       },
     });
   }
@@ -122,7 +122,7 @@ async function seedGeoAndCenters() {
         slug: c.slug, name: c.name, description: c.description, address: c.address,
         cityId: cityByName.get(c.city), lat: c.lat, lng: c.lng, phone: c.phone,
         whatsapp: c.whatsapp, email: c.email, coverageLevel: c.coverageLevel,
-        handlesChildren: c.handlesChildren, openingHours: { texte: c.hours },
+        handlesChildren: c.handlesChildren, openingHours: { texte: c.hours }, isOpen: c.isOpen,
       },
     });
     for (const sName of c.services) {
@@ -148,7 +148,7 @@ async function seedEvents() {
       create: {
         slug: e.slug, title: e.title, description: e.description, type: e.type,
         startsAt: new Date(e.startsAt), endsAt: e.endsAt ? new Date(e.endsAt) : null,
-        locationLabel: e.locationLabel, organizer: e.organizer, phone: e.phone,
+        locationLabel: e.locationLabel, city: e.city, organizer: e.organizer, phone: e.phone,
         capacity: e.capacity, status: e.status,
       },
     });
@@ -163,7 +163,7 @@ async function seedResources() {
       update: {},
       create: {
         slug: r.slug, title: r.title, category: r.category, format: r.format,
-        summary: r.summary, availableOffline: r.availableOffline, publishedAt: new Date(),
+        summary: r.summary, readingTime: r.readingTime, availableOffline: r.availableOffline, publishedAt: new Date(),
       },
     });
   }

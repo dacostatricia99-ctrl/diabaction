@@ -70,6 +70,7 @@ model Center {
   photos          Json?
   coverageLevel   CoverageLevel @default(partielle) @map("coverage_level")
   handlesChildren Boolean  @default(false) @map("handles_children")
+  isOpen          Boolean  @default(true) @map("is_open")
   services        CenterService[]
   products        CenterProduct[]
   programs        ProgramCenter[]
@@ -163,6 +164,7 @@ model Event {
   startsAt      DateTime @map("starts_at")
   endsAt        DateTime? @map("ends_at")
   locationLabel String?  @map("location_label")
+  city          String?
   lat           Float?
   lng           Float?
   organizer     String?
@@ -201,6 +203,7 @@ model Product {
   description     String?
   status          ProductStatus @default(disponible)
   indicativePrice Decimal? @map("indicative_price") @db.Decimal(10, 2)
+  priceLabel      String?  @map("price_label") // libellé éditorial affiché
   accessConditions String? @map("access_conditions")
   memberBenefit   String?  @map("member_benefit")
   centers         CenterProduct[]
@@ -235,6 +238,7 @@ model EducationalResource {
   category         ResourceCategory
   format           ResourceFormat
   summary          String?
+  readingTime      String?  @map("reading_time")
   body             String?
   mediaUrl         String?  @map("media_url")
   coverUrl         String?  @map("cover_url")
