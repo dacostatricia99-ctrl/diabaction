@@ -2,7 +2,10 @@
 
 import { useState } from "react";
 
-type Status = "idle" | "sending" | "ok" | "queued" | "error";
+type Status = "idle" | "sending" | "ok" | "error";
+
+const OFFLINE =
+  "Connexion indisponible. Votre demande n'a pas été envoyée : vos informations restent affichées, réessayez dès le retour du réseau.";
 
 export function MembershipForm() {
   const [status, setStatus] = useState<Status>("idle");
@@ -15,10 +18,10 @@ export function MembershipForm() {
     const form = e.currentTarget;
     const data = Object.fromEntries(new FormData(form).entries());
 
-    // Hors ligne : on met en file d'attente (Background Sync en production).
+    // Pas de file d'attente : on conserve la saisie et on invite à réessayer.
     if (typeof navigator !== "undefined" && !navigator.onLine) {
-      setStatus("queued");
-      form.reset();
+      setError(OFFLINE);
+      setStatus("error");
       return;
     }
 
@@ -37,9 +40,8 @@ export function MembershipForm() {
       form.reset();
       setStatus("ok");
     } catch {
-      // Réseau indisponible en cours de route : on rassure l'utilisateur.
-      setStatus("queued");
-      form.reset();
+      setError(OFFLINE);
+      setStatus("error");
     }
   }
 
@@ -47,13 +49,6 @@ export function MembershipForm() {
     return (
       <p className="card border border-success/30 bg-success-soft p-5 text-success">
         Merci ! Votre demande d'adhésion a bien été enregistrée. Nous vous recontacterons.
-      </p>
-    );
-  }
-  if (status === "queued") {
-    return (
-      <p className="card border border-primary/30 bg-primary-soft p-5 text-primary">
-        Vous êtes hors ligne : votre demande sera envoyée automatiquement dès le retour du réseau.
       </p>
     );
   }
@@ -77,7 +72,7 @@ export function MembershipForm() {
         />
       </label>
 
-      {status === "error" && <p className="text-sm text-accent">{error}</p>}
+      {status === "error" && <p role="alert" className="text-sm text-accent">{error}</p>}
 
       <button type="submit" disabled={status === "sending"} className="btn-accent w-full sm:w-auto">
         {status === "sending" ? "Envoi…" : "Envoyer ma demande"}

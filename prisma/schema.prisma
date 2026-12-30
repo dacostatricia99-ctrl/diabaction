@@ -317,6 +317,20 @@ model MembershipRequest {
   @@map("membership_requests")
 }
 
+/// Messages du formulaire de contact public.
+model ContactMessage {
+  id        String   @id @default(uuid())
+  name      String
+  phone     String?
+  email     String?
+  message   String?
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+  deletedAt DateTime? @map("deleted_at")
+
+  @@map("contact_messages")
+}
+
 model Membership {
   id        String   @id @default(uuid())
   userId    String   @map("user_id")

@@ -15,6 +15,7 @@ export const adminNav: AdminNavItem[] = [
   { href: "/admin/produits", label: "Produits", icon: "shield", permission: PERMISSIONS.PRODUCTS_MANAGE },
   { href: "/admin/ressources", label: "Ressources", icon: "book", permission: PERMISSIONS.RESOURCES_MANAGE },
   { href: "/admin/adhesions", label: "Adhésions", icon: "users", permission: PERMISSIONS.MEMBERSHIP_REQUESTS_MANAGE },
+  { href: "/admin/messages", label: "Messages", icon: "mail", permission: PERMISSIONS.MEMBERSHIP_REQUESTS_MANAGE },
   { href: "/admin/programmes-enfants", label: "Programme enfants", icon: "heart", permission: PERMISSIONS.CHILDREN_PROGRAM_MANAGE },
   { href: "/admin/indicateurs", label: "Indicateurs", icon: "graduation", permission: PERMISSIONS.METRICS_MANAGE },
   { href: "/admin/partenaires", label: "Partenaires", icon: "users", permission: PERMISSIONS.PARTNERS_MANAGE },
