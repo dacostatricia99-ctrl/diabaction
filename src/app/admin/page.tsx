@@ -3,13 +3,17 @@ import { requirePermission } from "@/lib/auth/guards";
 import { sessionCan } from "@/lib/auth/session";
 import { PERMISSIONS } from "@/lib/rbac";
 import { AdminPageHeader } from "@/components/admin/AdminPage";
-import { metricsDemo, membershipRequestsDemo } from "@/data/demo";
+import { metricsDemo } from "@/data/demo";
+import { countNewMembershipRequests } from "@/lib/repo/requests";
 import { listAuditLogs } from "@/lib/audit";
 
 export default async function AdminHome() {
   const user = await requirePermission(PERMISSIONS.CENTERS_MANAGE);
   const recentAudit = await listAuditLogs(6);
-  const newRequests = membershipRequestsDemo.filter((r) => r.status === "nouvelle").length;
+  const newRequests = await countNewMembershipRequests().catch((err) => {
+    console.error("[admin] comptage des demandes échoué:", err);
+    return null;
+  });
 
   return (
     <div>
@@ -30,7 +34,7 @@ export default async function AdminHome() {
           <ul className="mt-3 space-y-2 text-sm">
             <li className="flex items-center justify-between">
               <span>Demandes d'adhésion nouvelles</span>
-              <Link href="/admin/adhesions" className="badge bg-accent-soft text-accent">{newRequests}</Link>
+              <Link href="/admin/adhesions" className="badge bg-accent-soft text-accent">{newRequests ?? "Indisponible"}</Link>
             </li>
           </ul>
         </section>

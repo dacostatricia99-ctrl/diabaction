@@ -2,7 +2,10 @@
 
 import { useState } from "react";
 
-type Status = "idle" | "sending" | "ok" | "queued" | "error";
+type Status = "idle" | "sending" | "ok" | "error";
+
+const OFFLINE =
+  "Connexion indisponible. Votre message n'a pas été envoyé : vos informations restent affichées, réessayez dès le retour du réseau.";
 
 export function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
@@ -15,9 +18,10 @@ export function ContactForm() {
     const form = e.currentTarget;
     const data = Object.fromEntries(new FormData(form).entries());
 
+    // Pas de file d'attente : on conserve la saisie et on invite à réessayer.
     if (typeof navigator !== "undefined" && !navigator.onLine) {
-      setStatus("queued");
-      form.reset();
+      setError(OFFLINE);
+      setStatus("error");
       return;
     }
     try {
@@ -35,8 +39,8 @@ export function ContactForm() {
       form.reset();
       setStatus("ok");
     } catch {
-      setStatus("queued");
-      form.reset();
+      setError(OFFLINE);
+      setStatus("error");
     }
   }
 
@@ -44,13 +48,6 @@ export function ContactForm() {
     return (
       <p className="card border border-success/30 bg-success-soft p-5 text-success">
         Merci ! Votre message a bien été envoyé.
-      </p>
-    );
-  }
-  if (status === "queued") {
-    return (
-      <p className="card border border-primary/30 bg-primary-soft p-5 text-primary">
-        Hors ligne : votre message sera envoyé dès le retour du réseau.
       </p>
     );
   }
@@ -76,7 +73,7 @@ export function ContactForm() {
         <textarea name="message" rows={4} className="rounded-lg border border-line px-3 py-2" />
       </label>
 
-      {status === "error" && <p className="text-sm text-accent">{error}</p>}
+      {status === "error" && <p role="alert" className="text-sm text-accent">{error}</p>}
 
       <button type="submit" disabled={status === "sending"} className="btn-primary w-full sm:w-auto">
         {status === "sending" ? "Envoi…" : "Envoyer"}

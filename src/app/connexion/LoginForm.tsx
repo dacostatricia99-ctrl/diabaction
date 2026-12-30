@@ -3,12 +3,13 @@
 import { useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { landingForRoles } from "@/lib/spaces";
+import { safeNextPath } from "@/lib/auth/safeNext";
 import type { RoleKey } from "@/lib/rbac";
 
 export function LoginForm() {
   const router = useRouter();
   const params = useSearchParams();
-  const next = params.get("next");
+  const next = safeNextPath(params.get("next"));
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -29,7 +30,7 @@ export function LoginForm() {
         setLoading(false);
         return;
       }
-      // Cible : `next` si fourni, sinon l'espace adapté aux rôles de l'utilisateur.
+      // Cible : `next` si chemin interne, sinon l'espace adapté aux rôles de l'utilisateur.
       const roles = (json.data?.roles ?? []) as RoleKey[];
       router.push(next || landingForRoles(roles));
       router.refresh();
