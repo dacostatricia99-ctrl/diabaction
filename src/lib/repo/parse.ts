@@ -9,7 +9,7 @@ import type {
   ResourceCategory,
   ResourceFormat,
 } from "@/data/demo";
-import { departments } from "@/data/demo";
+import { departments, type ChildrenProgram } from "@/data/demo";
 import { congoInputToIso } from "@/lib/format";
 import type { CenterInput } from "@/lib/repo/centers";
 import type { EventInput } from "@/lib/repo/events";
@@ -150,6 +150,40 @@ function isHttpsUrl(value: string): boolean {
   } catch {
     return false;
   }
+}
+
+/** Une entrée par ligne ; retire les puces ou numéros d'un texte collé. */
+const lineList = (v: unknown): string[] =>
+  str(v)
+    .split(/\r?\n/)
+    .map((x) => x.trim().replace(/^([-*•–]|\d{1,2}[.)])\s+/, ""))
+    .filter(Boolean);
+
+export function parseChildrenProgramInput(body: Record<string, unknown>): Parsed<ChildrenProgram> {
+  const title = str(body.title);
+  if (!title) return { error: "Le titre est requis." };
+  const presentation = str(body.presentation);
+  if (!presentation) return { error: "La présentation est requise." };
+  const notice = str(body.notice);
+  if (!notice) return { error: "Le bandeau est requis." };
+  const faq = (Array.isArray(body.faq) ? body.faq : [])
+    .map((x) => ({ q: str(x?.q), a: str(x?.a) }))
+    .filter((x) => x.q || x.a);
+  const incomplete = faq.find((x) => !x.q || !x.a);
+  if (incomplete)
+    return { error: incomplete.q ? `Il manque la réponse à « ${incomplete.q} ».` : "Il manque une question dans les questions fréquentes." };
+  const input: ChildrenProgram = {
+    title,
+    presentation,
+    notice,
+    eligibilityCriteria: lineList(body.eligibilityCriteria),
+    includedServices: lineList(body.includedServices),
+    registrationProcedure: lineList(body.registrationProcedure),
+    requiredDocuments: lineList(body.requiredDocuments),
+    faq,
+  };
+  if (JSON.stringify(input).length > MAX_BODY) return { error: "Le texte est trop long (50 000 caractères maximum)." };
+  return { input };
 }
 
 export function parseResourceInput(body: Record<string, unknown>): Parsed<ResourceInput> {

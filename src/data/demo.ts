@@ -380,7 +380,18 @@ export const resources: Resource[] = [
   },
 ];
 
-export const childrenProgram = {
+export type ChildrenProgram = {
+  title: string;
+  notice: string; // bandeau obligatoire
+  presentation: string;
+  eligibilityCriteria: string[];
+  includedServices: string[];
+  registrationProcedure: string[];
+  requiredDocuments: string[];
+  faq: { q: string; a: string }[];
+};
+
+export const childrenProgram: ChildrenProgram & { participatingCenters: string[] } = {
   title: "Programme enfants 0–18 ans",
   notice: "Programme national avec une capacité renforcée à Brazzaville.",
   presentation:

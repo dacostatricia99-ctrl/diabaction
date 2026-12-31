@@ -13,11 +13,12 @@ import {
 export type FieldDef = {
   name: string;
   label: string;
-  type: "text" | "email" | "tel" | "number" | "url" | "date" | "datetime-local" | "textarea" | "richtext" | "select" | "checkbox";
+  type: "text" | "email" | "tel" | "number" | "url" | "date" | "datetime-local" | "textarea" | "richtext" | "faq" | "select" | "checkbox";
   required?: boolean;
   help?: string;
   options?: { value: string; label: string }[];
   step?: string;
+  rows?: number; // hauteur d'un « textarea »
   full?: boolean; // occupe toute la largeur de la grille
 };
 
@@ -73,6 +74,19 @@ export const eventFields: FieldDef[] = [
   { name: "organizer", label: "Organisateur", type: "text" },
   { name: "phone", label: "Téléphone", type: "tel" },
   { name: "capacity", label: "Capacité", type: "number" },
+];
+
+const onePerLine = "Un élément par ligne. Laissez vide pour masquer cette partie.";
+
+export const childrenProgramFields: FieldDef[] = [
+  { name: "title", label: "Titre", type: "text", required: true, full: true },
+  { name: "presentation", label: "Présentation", type: "textarea", required: true, rows: 4 },
+  { name: "notice", label: "Bandeau rouge", type: "text", required: true, full: true, help: "Affiché aussi sur la page d'accueil." },
+  { name: "eligibilityCriteria", label: "Critères d'éligibilité", type: "textarea", rows: 5, help: onePerLine },
+  { name: "includedServices", label: "Services inclus", type: "textarea", rows: 6, help: onePerLine },
+  { name: "registrationProcedure", label: "Procédure d'inscription", type: "textarea", rows: 6, help: "Une étape par ligne, dans l'ordre. Laissez vide pour masquer cette partie." },
+  { name: "requiredDocuments", label: "Documents requis", type: "textarea", rows: 5, help: onePerLine },
+  { name: "faq", label: "Questions fréquentes", type: "faq" },
 ];
 
 export const productFields: FieldDef[] = [

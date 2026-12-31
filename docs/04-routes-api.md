@@ -36,7 +36,7 @@
 /admin/produits           CRUD
 /admin/ressources         CRUD éditorial
 /admin/adhesions          Demandes (nouvelle→en_traitement→acceptée/refusée) + adhésions
-/admin/programmes-enfants CRUD programme + centres participants
+/admin/programmes-enfants Textes du programme + centres participants (lecture)
 /admin/indicateurs        Saisie/validation des metrics
 /admin/partenaires        Gestion des comptes partenaires
 /admin/utilisateurs       (SUPER_ADMIN) gestion utilisateurs
@@ -85,7 +85,7 @@ Pagination par curseur ; `?fields=` pour charges partielles ; filtres en query.
 | POST/PATCH/DELETE | `/admin/products[/{id}]` | `products.manage` |
 | POST/PATCH/DELETE | `/admin/resources[/{id}]` | `resources.manage` |
 | GET/PATCH | `/admin/membership-requests[/{id}]` | `membership_requests.manage` |
-| POST/PATCH/DELETE | `/admin/children-programs[/{id}]` | `children_program.manage` |
+| PUT | `/admin/children-program` | `children_program.manage` |
 | POST/PATCH/DELETE | `/admin/metrics[/{id}]` | `metrics.manage` |
 | POST/PATCH/DELETE | `/admin/partners[/{id}]` | `partners.manage` |
 
