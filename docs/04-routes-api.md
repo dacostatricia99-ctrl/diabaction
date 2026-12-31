@@ -23,7 +23,7 @@
 ```
 /connexion  /deconnexion
 /membre                   Espace membre : profil, statut d'adhésion, avantages, tarifs préférentiels
-/pro                      Espace pro : ressources pro, formations, protocoles, documents validés
+/pro                      Espace pro : accueil et profil (documents, protocoles et formations : à venir)
 /partenaire               Tableau de bord agrégé + exports PDF/Excel
 /admin                    Espace admin (cf. ci-dessous)
 ```

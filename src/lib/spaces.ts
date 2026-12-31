@@ -51,13 +51,10 @@ export const spaceConfig: Record<SpaceArea, SpaceDef> = {
   },
   pro: {
     title: "Espace professionnel de santé",
-    subtitle: "Ressources, protocoles et formations validés.",
+    subtitle: "Informations utiles pour orienter vos patients.",
     guard: PERMISSIONS.RESOURCES_VIEW_PRO,
     nav: [
       { href: "/pro", label: "Tableau de bord", icon: "home", permission: PERMISSIONS.RESOURCES_VIEW_PRO },
-      { href: "/pro/ressources", label: "Ressources pro", icon: "book", permission: PERMISSIONS.RESOURCES_VIEW_PRO },
-      { href: "/pro/protocoles", label: "Protocoles", icon: "shield", permission: PERMISSIONS.PROTOCOLS_VIEW },
-      { href: "/pro/formations", label: "Formations", icon: "graduation", permission: PERMISSIONS.RESOURCES_VIEW_PRO },
       { href: "/pro/profil", label: "Mon profil", icon: "users", permission: PERMISSIONS.PROFILE_MANAGE },
     ],
   },
