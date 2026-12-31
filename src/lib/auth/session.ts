@@ -12,7 +12,11 @@ export type SessionUser = {
   roles: RoleKey[];
 };
 
-function secret() {
+/** Contenu vérifié du cookie. `passwordVersion` permet de fermer les sessions
+ *  ouvertes avant un changement de mot de passe (voir getSession). */
+export type SessionToken = SessionUser & { passwordVersion: string };
+
+export function authSecret() {
   const s = process.env.AUTH_SECRET;
   // En production, jamais de secret par défaut : il est public (dépôt) et
   // permettrait de forger une session.
@@ -23,24 +27,27 @@ function secret() {
 }
 
 /** Signe un jeton de session (JWT HS256) — compatible Node et Edge. */
-export async function createSessionToken(user: SessionUser): Promise<string> {
-  return new SignJWT({ email: user.email, name: user.name, roles: user.roles })
+export async function createSessionToken(user: SessionToken): Promise<string> {
+  return new SignJWT({ email: user.email, name: user.name, roles: user.roles, pv: user.passwordVersion })
     .setProtectedHeader({ alg: "HS256" })
     .setSubject(user.id)
     .setIssuedAt()
     .setExpirationTime(`${MAX_AGE}s`)
-    .sign(secret());
+    .sign(authSecret());
 }
 
 /** Vérifie un jeton et retourne l'utilisateur, ou null si invalide/expiré. */
-export async function verifySessionToken(token: string): Promise<SessionUser | null> {
+export async function verifySessionToken(token: string): Promise<SessionToken | null> {
   try {
-    const { payload } = await jwtVerify(token, secret());
+    const { payload } = await jwtVerify(token, authSecret());
+    // Un lien de mot de passe (aud) est signé avec la même clé : pas une session.
+    if (payload.aud || typeof payload.pv !== "string") return null;
     return {
       id: String(payload.sub),
       email: String(payload.email),
       name: String(payload.name),
       roles: (payload.roles as RoleKey[]) ?? [],
+      passwordVersion: payload.pv,
     };
   } catch {
     return null;

@@ -1,39 +1,54 @@
+import Link from "next/link";
 import { requirePermission } from "@/lib/auth/guards";
 import { PERMISSIONS, ROLE_LABELS } from "@/lib/rbac";
 import { AdminPageHeader } from "@/components/admin/AdminPage";
-import { demoUsers } from "@/lib/auth/users";
+import { listUsers } from "@/lib/repo/users";
+import { fullDate } from "@/lib/format";
 
 export const metadata = { title: "Utilisateurs" };
 
 // Réservé SUPER_ADMIN (users.manage).
 export default async function AdminUtilisateursPage() {
-  await requirePermission(PERMISSIONS.USERS_MANAGE);
+  const me = await requirePermission(PERMISSIONS.USERS_MANAGE);
+  const users = await listUsers();
+
   return (
     <div>
       <AdminPageHeader
         title="Utilisateurs"
-        description="Gestion des comptes et attribution des rôles (réservé au super-administrateur)."
+        description="Comptes pouvant se connecter au site, avec leurs rôles. Réservé au super-administrateur."
+        action={
+          <Link href="/admin/utilisateurs/nouveau" className="btn-primary">
+            Nouveau compte
+          </Link>
+        }
       />
-      <div className="card overflow-x-auto">
-        <table className="w-full text-left text-sm">
-          <thead className="border-b border-line text-xs uppercase tracking-wide text-ink/50">
-            <tr>
-              <th className="px-4 py-3">Nom</th>
-              <th className="px-4 py-3">Email</th>
-              <th className="px-4 py-3">Rôles</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-line">
-            {demoUsers.map((u) => (
-              <tr key={u.id}>
-                <td className="px-4 py-3 font-medium text-ink">{u.fullName}</td>
-                <td className="px-4 py-3 text-ink/70">{u.email}</td>
-                <td className="px-4 py-3 text-ink/70">{u.roles.map((r) => ROLE_LABELS[r]).join(", ")}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      <ul className="space-y-3">
+        {users.map((u) => (
+          <li key={u.id} className={`card flex flex-wrap items-center justify-between gap-3 p-4 ${u.active ? "" : "opacity-60"}`}>
+            <div className="min-w-0">
+              <p className="font-semibold text-ink">
+                {u.fullName || "Sans nom"}
+                {u.id === me.id && <span className="font-normal text-ink/60"> (vous)</span>}
+              </p>
+              <p className="break-all text-sm text-ink/70">{u.email}</p>
+              <p className="mt-1 text-sm text-ink/70">{u.roles.map((r) => ROLE_LABELS[r]).join(", ") || "Aucun rôle"}</p>
+              <p className="mt-1 text-xs text-ink/60">
+                {!u.active
+                  ? "Compte désactivé"
+                  : !u.hasPassword
+                  ? "Mot de passe pas encore choisi"
+                  : u.lastLoginAt
+                  ? `Dernière connexion le ${fullDate(u.lastLoginAt)}`
+                  : "Aucune connexion enregistrée"}
+              </p>
+            </div>
+            <Link href={`/admin/utilisateurs/${u.id}`} className="btn-outline">
+              Gérer
+            </Link>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

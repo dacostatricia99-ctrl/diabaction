@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
-import { verifyPassword } from "@/lib/auth/users";
-import { getAuthUserByEmail } from "@/lib/repo/users";
+import { passwordVersion, verifyPassword } from "@/lib/auth/users";
+import { getAuthUserByEmail, recordLogin } from "@/lib/repo/users";
 import { createSessionToken, SESSION_COOKIE, cookieOptions } from "@/lib/auth/session";
 import { addAuditLog } from "@/lib/audit";
 import { rateLimit, rateLimitReset, clientIp } from "@/lib/rateLimit";
@@ -44,7 +44,10 @@ export async function POST(request: Request) {
     email: user.email,
     name: user.fullName,
     roles: user.roles,
+    passwordVersion: passwordVersion(user.passwordHash),
   });
+
+  await recordLogin(user.id);
 
   await addAuditLog({
     actorId: user.id,
