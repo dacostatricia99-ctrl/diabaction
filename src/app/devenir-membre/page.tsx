@@ -46,7 +46,7 @@ export default function DevenirMembrePage() {
 
           <div className="mt-6 card bg-primary-soft p-5">
             <h3 className="font-bold text-primary">Cotisation</h3>
-            <p className="mt-1 text-2xl font-extrabold text-ink">2 000 FCFA <span className="text-sm font-semibold text-ink/60">/ mois</span></p>
+            <p className="mt-1 text-2xl font-extrabold text-ink">2 000 FCFA <span className="text-sm font-semibold text-ink/80">/ mois</span></p>
             <p className="mt-1 text-sm text-ink/75">
               {contact.membershipFee}, à régler auprès de votre centre ou de l'association.
             </p>

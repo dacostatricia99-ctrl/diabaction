@@ -39,7 +39,7 @@ export default async function CenterDetailPage({ params }: { params: Promise<{ s
             <OpenBadge open={center.isOpen} />
             <CoverageBadge level={center.coverageLevel} />
             {center.handlesChildren && (
-              <span className="badge bg-accent-soft text-accent">Prise en charge enfants</span>
+              <span className="badge bg-accent-soft text-accent-hover">Prise en charge enfants</span>
             )}
           </div>
           <p className="mt-3 text-ink/75">{center.description}</p>
@@ -96,7 +96,7 @@ export default async function CenterDetailPage({ params }: { params: Promise<{ s
             <div className="mt-4 flex aspect-video items-center justify-center rounded-lg bg-primary-soft text-primary/70">
               <Icon name="map-pin" width={32} height={32} />
             </div>
-            <p className="mt-2 text-xs text-ink/50">
+            <p className="mt-2 text-xs text-ink/70">
               Coordonnées approximatives : {center.lat.toFixed(4)}, {center.lng.toFixed(4)}
             </p>
           </div>
@@ -113,7 +113,7 @@ function Info({ icon, label, children }: { icon: string; label: string; children
         <Icon name={icon} width={18} height={18} />
       </span>
       <div>
-        <dt className="text-xs font-semibold uppercase tracking-wide text-ink/50">{label}</dt>
+        <dt className="text-xs font-semibold uppercase tracking-wide text-ink/70">{label}</dt>
         <dd className="text-sm text-ink">{children}</dd>
       </div>
     </div>

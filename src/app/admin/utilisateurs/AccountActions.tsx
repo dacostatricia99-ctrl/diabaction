@@ -75,7 +75,7 @@ export function PasswordLink({ id, hasPassword }: { id: string; hasPassword: boo
               Envoyer par WhatsApp
             </a>
           </div>
-          <p className="mt-2 text-xs text-ink/60">
+          <p className="mt-2 text-xs text-ink/70">
             Valable 3 jours, une seule fois. Envoyez-le uniquement à la personne concernée : il donne accès à son compte.
           </p>
         </div>

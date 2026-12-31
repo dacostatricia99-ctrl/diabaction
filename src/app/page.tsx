@@ -104,7 +104,7 @@ export default async function HomePage() {
               <EventRow key={e.slug} event={e} />
             ))}
             {nextEvents.length === 0 && (
-              <p className="py-4 text-sm text-ink/60">Aucun événement à venir pour le moment.</p>
+              <p className="py-4 text-sm text-ink/70">Aucun événement à venir pour le moment.</p>
             )}
           </div>
           <Link
@@ -135,7 +135,7 @@ export default async function HomePage() {
               </span>
               <div>
                 <h3 className="font-bold text-ink">{v.title}</h3>
-                <p className="text-sm text-ink/70">{v.text}</p>
+                <p className="text-sm text-ink/80">{v.text}</p>
               </div>
             </div>
           ))}

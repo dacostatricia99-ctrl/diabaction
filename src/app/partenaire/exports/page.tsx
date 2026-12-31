@@ -31,7 +31,7 @@ export default async function PartenaireExportsPage({
         <ImpactFilters basePath="/partenaire/exports" period={period} />
       </div>
 
-      <p className="mt-4 text-sm text-ink/60">
+      <p className="mt-4 text-sm text-ink/70">
         Sélection : <span className="font-semibold text-ink">{periodLabel(period)}</span>
       </p>
 
@@ -45,7 +45,7 @@ export default async function PartenaireExportsPage({
           </span>
           <span>
             <span className="block font-bold text-ink">Excel / CSV</span>
-            <span className="block text-sm text-ink/60">Tableur des indicateurs agrégés</span>
+            <span className="block text-sm text-ink/70">Tableur des indicateurs agrégés</span>
           </span>
         </a>
 
@@ -58,7 +58,7 @@ export default async function PartenaireExportsPage({
           </span>
           <span>
             <span className="block font-bold text-ink">PDF imprimable</span>
-            <span className="block text-sm text-ink/60">Rapport mis en page à enregistrer en PDF</span>
+            <span className="block text-sm text-ink/70">Rapport mis en page à enregistrer en PDF</span>
           </span>
         </Link>
       </div>

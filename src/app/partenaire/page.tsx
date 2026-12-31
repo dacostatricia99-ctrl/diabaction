@@ -30,7 +30,7 @@ export default async function PartenaireHome({
 
       <ImpactDashboard basePath="/partenaire" period={period} />
 
-      <p className="mt-6 rounded-card border border-line bg-primary-soft px-4 py-3 text-xs text-ink/70">
+      <p className="mt-6 rounded-card border border-line bg-primary-soft px-4 py-3 text-xs text-ink/80">
         Centres et événements : contenus publiés sur le site. Autres indicateurs : totaux nationaux
         validés par l'équipe Diabaction. Aucune donnée nominative ou médicale individuelle.
       </p>

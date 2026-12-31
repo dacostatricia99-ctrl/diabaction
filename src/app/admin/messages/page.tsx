@@ -21,14 +21,14 @@ export default async function AdminMessagesPage() {
       {!rows ? (
         <p className="card p-5 text-sm text-accent">Impossible de lire les messages pour le moment.</p>
       ) : rows.length === 0 ? (
-        <p className="card p-5 text-sm text-ink/60">Aucun message pour l'instant.</p>
+        <p className="card p-5 text-sm text-ink/70">Aucun message pour l'instant.</p>
       ) : (
         <ul className="space-y-3">
           {rows.map((m) => (
             <li key={m.id} className="card p-5 text-sm">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="font-bold text-ink">{m.name}</span>
-                <time className="text-xs text-ink/50">{new Date(m.createdAt).toLocaleDateString("fr-FR")}</time>
+                <time className="text-xs text-ink/70">{new Date(m.createdAt).toLocaleDateString("fr-FR")}</time>
               </div>
               <div className="mt-1 flex flex-wrap gap-4 text-primary">
                 {m.phone && <a href={telLink(m.phone)}>{m.phone}</a>}

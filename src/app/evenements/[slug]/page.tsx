@@ -77,7 +77,7 @@ function Info({ icon, label, children }: { icon: string; label: string; children
         <Icon name={icon} width={18} height={18} />
       </span>
       <div>
-        <dt className="text-xs font-semibold uppercase tracking-wide text-ink/50">{label}</dt>
+        <dt className="text-xs font-semibold uppercase tracking-wide text-ink/70">{label}</dt>
         <dd className="text-sm text-ink">{children}</dd>
       </div>
     </div>

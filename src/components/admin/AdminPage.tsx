@@ -23,7 +23,7 @@ export function ModulePlaceholder({ note }: { note: string }) {
   return (
     <div className="card p-6 text-sm text-ink/70">
       <p>{note}</p>
-      <p className="mt-2 text-ink/50">
+      <p className="mt-2 text-ink/70">
         Les opérations (création, modification, archivage, export) seront branchées sur l'API
         <code className="mx-1 rounded bg-canvas px-1">/api/v1/admin</code> et la base PostgreSQL.
         Chaque action sera enregistrée dans le journal d'audit.

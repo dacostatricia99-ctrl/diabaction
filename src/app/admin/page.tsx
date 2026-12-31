@@ -26,13 +26,13 @@ export default async function AdminHome() {
       <AdminPageHeader title={`Bonjour, ${user.name}`} description="Vue d'ensemble de la plateforme." />
 
       <section>
-        <h2 className="mb-3 text-sm font-bold uppercase tracking-wide text-ink/50">
+        <h2 className="mb-3 text-sm font-bold uppercase tracking-wide text-ink/70">
           Impact · 12 derniers mois
         </h2>
         {impact ? (
           <KpiGrid kpis={impact.kpis} />
         ) : (
-          <p className="card p-4 text-sm text-ink/60">Indicateurs indisponibles pour le moment.</p>
+          <p className="card p-4 text-sm text-ink/70">Indicateurs indisponibles pour le moment.</p>
         )}
       </section>
 
@@ -42,7 +42,7 @@ export default async function AdminHome() {
           <ul className="mt-3 space-y-2 text-sm">
             <li className="flex items-center justify-between">
               <span>Demandes d'adhésion nouvelles</span>
-              <Link href="/admin/adhesions" className="badge bg-accent-soft text-accent">{newRequests ?? "Indisponible"}</Link>
+              <Link href="/admin/adhesions" className="badge bg-accent-soft text-accent-hover">{newRequests ?? "Indisponible"}</Link>
             </li>
           </ul>
         </section>
@@ -55,7 +55,7 @@ export default async function AdminHome() {
             )}
           </div>
           {recentAudit.length === 0 ? (
-            <p className="mt-3 text-sm text-ink/60">Aucune action enregistrée pour l'instant.</p>
+            <p className="mt-3 text-sm text-ink/70">Aucune action enregistrée pour l'instant.</p>
           ) : (
             <ul className="mt-3 space-y-2 text-sm">
               {recentAudit.map((a) => (
@@ -63,7 +63,7 @@ export default async function AdminHome() {
                   <span>
                     <span className="font-semibold text-ink">{a.action}</span> · {a.entity}
                   </span>
-                  <time className="text-xs text-ink/50">
+                  <time className="text-xs text-ink/70">
                     {new Date(a.createdAt).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}
                   </time>
                 </li>

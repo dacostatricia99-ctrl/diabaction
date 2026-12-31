@@ -75,7 +75,7 @@ export function RichTextField({
       </div>
       {preview ? (
         <div className="min-h-[12rem] rounded-lg border border-line bg-white p-4 text-base">
-          {value.trim() ? <RichText source={value} /> : <p className="text-ink/50">Rien à afficher pour l'instant.</p>}
+          {value.trim() ? <RichText source={value} /> : <p className="text-ink/70">Rien à afficher pour l'instant.</p>}
         </div>
       ) : (
         <textarea
@@ -87,7 +87,7 @@ export function RichTextField({
           className="rounded-lg border border-line px-3 py-2 text-base leading-relaxed"
         />
       )}
-      {help && <span className="text-xs text-ink/50">{help}</span>}
+      {help && <span className="text-xs text-ink/70">{help}</span>}
     </div>
   );
 }

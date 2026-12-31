@@ -90,12 +90,12 @@ export function UserForm({ id, initial }: { id?: string; initial: { fullName: st
             />
             <span>
               <span className="font-semibold text-ink">{ROLE_LABELS[r]}</span>
-              <span className="block text-ink/60">{roleHelp[r]}</span>
+              <span className="block text-ink/70">{roleHelp[r]}</span>
             </span>
           </label>
         ))}
         {id && (
-          <p className="mt-2 text-xs text-ink/60">
+          <p className="mt-2 text-xs text-ink/70">
             Un rôle retiré s'applique tout de suite. Un rôle ajouté s'applique à la prochaine connexion.
           </p>
         )}

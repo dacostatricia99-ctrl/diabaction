@@ -18,7 +18,7 @@ export default async function AdminRolesPage() {
       />
       <div className="card overflow-x-auto">
         <table className="w-full text-left text-xs">
-          <thead className="border-b border-line uppercase tracking-wide text-ink/50">
+          <thead className="border-b border-line uppercase tracking-wide text-ink/70">
             <tr>
               <th className="sticky left-0 bg-white px-3 py-3">Permission</th>
               {roleKeys.map((r) => (

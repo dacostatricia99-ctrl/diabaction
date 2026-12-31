@@ -22,7 +22,7 @@ const config: Config = {
         },
         ink: "#2D3748",
         canvas: "#F5F7FA",
-        success: { DEFAULT: "#2F855A", soft: "#E6F4EA" },
+        success: { DEFAULT: "#276749", soft: "#E6F4EA" },
         line: "#E2E8F0",
       },
       borderRadius: {
