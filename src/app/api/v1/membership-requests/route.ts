@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { createMembershipRequest } from "@/lib/repo/requests";
+import { alertTeam } from "@/lib/teamEmail";
 import { formError, readPublicForm, MAX_LONG, MAX_SHORT } from "@/lib/publicForm";
 
 // POST /api/v1/membership-requests — demande d'adhésion (permission membership.request,
@@ -31,6 +32,8 @@ export async function POST(request: Request) {
     console.error("[membership-requests] enregistrement échoué:", err);
     return formError("Votre demande n'a pas pu être enregistrée. Réessayez ou appelez-nous.", 503);
   }
+
+  await alertTeam("membership");
 
   return NextResponse.json(
     { data: { received: true }, error: null, meta: { message: "Demande enregistrée." } },

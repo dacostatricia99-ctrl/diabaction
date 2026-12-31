@@ -105,6 +105,8 @@ L'app se déploie comme un conteneur Docker + une base PostgreSQL managée. Le s
 | `AUTH_SECRET` | secret de session (`openssl rand -base64 32`) — **obligatoire** : sans lui, aucune connexion possible en prod |
 | `NEXT_PUBLIC_VAPID_PUBLIC_KEY` | clé publique push — **build-arg** (inlinée au build) |
 | `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT` | clés/contact push (runtime) |
+| `RESEND_API_KEY` | alertes email à chaque adhésion ou message (vide = désactivées) ; test dans `/admin/parametres` |
+| `NOTIFY_EMAIL`, `NOTIFY_FROM` | facultatif : destinataires, et expéditeur sur un domaine vérifié dans Resend |
 
 **Image Docker** (générique : VPS, Fly.io, Railway…) :
 

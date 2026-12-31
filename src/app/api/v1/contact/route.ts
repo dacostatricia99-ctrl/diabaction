@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { createContactMessage } from "@/lib/repo/requests";
+import { alertTeam } from "@/lib/teamEmail";
 import { formError, readPublicForm, MAX_LONG, MAX_SHORT } from "@/lib/publicForm";
 
 // POST /api/v1/contact — message de contact (permission contact.send, publique).
@@ -29,6 +30,8 @@ export async function POST(request: Request) {
     console.error("[contact] enregistrement échoué:", err);
     return formError("Votre message n'a pas pu être enregistré. Réessayez ou appelez-nous.", 503);
   }
+
+  await alertTeam("contact");
 
   return NextResponse.json(
     { data: { received: true }, error: null, meta: { message: "Message reçu." } },
