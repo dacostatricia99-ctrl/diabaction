@@ -7,10 +7,10 @@ import { listMembershipRequests, type MembershipRequestRow } from "@/lib/repo/re
 export const metadata = { title: "Adhésions" };
 
 const tone: Record<string, string> = {
-  nouvelle: "bg-accent-soft text-accent",
+  nouvelle: "bg-accent-soft text-accent-hover",
   en_traitement: "bg-primary-soft text-primary",
   acceptee: "bg-success-soft text-success",
-  refusee: "bg-canvas text-ink/60",
+  refusee: "bg-canvas text-ink/70",
 };
 
 export default async function AdminAdhesionsPage() {
@@ -29,7 +29,7 @@ export default async function AdminAdhesionsPage() {
       />
       <div className="card overflow-x-auto">
         <table className="w-full text-left text-sm">
-          <thead className="border-b border-line text-xs uppercase tracking-wide text-ink/50">
+          <thead className="border-b border-line text-xs uppercase tracking-wide text-ink/70">
             <tr>
               <th className="px-4 py-3">Demandeur</th>
               <th className="px-4 py-3">Contact</th>
@@ -42,7 +42,7 @@ export default async function AdminAdhesionsPage() {
           <tbody className="divide-y divide-line">
             {!rows?.length && (
               <tr>
-                <td colSpan={6} className={`px-4 py-6 ${rows ? "text-ink/60" : "text-accent"}`}>
+                <td colSpan={6} className={`px-4 py-6 ${rows ? "text-ink/70" : "text-accent"}`}>
                   {rows ? "Aucune demande pour l'instant." : "Impossible de lire les demandes pour le moment."}
                 </td>
               </tr>

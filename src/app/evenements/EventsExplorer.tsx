@@ -34,7 +34,7 @@ export function EventsExplorer({ upcoming, past }: { upcoming: EventItem[]; past
         {next.map((e) => (
           <EventRow key={e.slug} event={e} />
         ))}
-        {next.length === 0 && <p className="py-6 text-center text-ink/60">Aucun événement à venir pour le moment.</p>}
+        {next.length === 0 && <p className="py-6 text-center text-ink/70">Aucun événement à venir pour le moment.</p>}
       </div>
 
       {previous.length > 0 && (

@@ -21,7 +21,7 @@ export default async function AdminPartenairesPage() {
         }
       />
       <PartnersAdminTable initial={partners} />
-      <p className="mt-4 text-xs text-ink/50">
+      <p className="mt-4 text-xs text-ink/70">
         Les partenaires ne consultent que des données agrégées (jamais nominatives ou médicales
         individuelles).
       </p>

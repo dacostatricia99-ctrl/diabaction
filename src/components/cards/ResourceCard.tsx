@@ -16,7 +16,7 @@ export function ResourceCard({ resource }: { resource: Resource }) {
         </Link>
       </h3>
       <p className="mt-1 line-clamp-3 text-sm text-ink/70">{resource.summary}</p>
-      <div className="mt-3 flex items-center gap-3 text-xs text-ink/60">
+      <div className="mt-3 flex items-center gap-3 text-xs text-ink/70">
         {resource.readingTime && (
           <span className="inline-flex items-center gap-1">
             <Icon name="clock" width={14} height={14} /> {resource.readingTime}

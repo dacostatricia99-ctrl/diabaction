@@ -28,7 +28,7 @@ export default async function AdminIndicateursPage({
       <ImpactDashboard basePath="/admin/indicateurs" period={period} />
 
       <section className="mt-8">
-        <h2 className="mb-3 text-sm font-bold uppercase tracking-wide text-ink/50">
+        <h2 className="mb-3 text-sm font-bold uppercase tracking-wide text-ink/70">
           Saisie & validation des indicateurs
         </h2>
         <p className="mb-3 text-sm text-ink/70">

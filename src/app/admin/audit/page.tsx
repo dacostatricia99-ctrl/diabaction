@@ -17,14 +17,14 @@ export default async function AdminAuditPage() {
         description="Toutes les actions administratives (connexion, archivage, changement de statut, export…)."
       />
       {logs.length === 0 ? (
-        <div className="card p-6 text-sm text-ink/60">
+        <div className="card p-6 text-sm text-ink/70">
           Aucune action enregistrée pour l'instant. Connectez-vous puis archivez un centre ou changez
           le statut d'un événement pour voir apparaître des entrées.
         </div>
       ) : (
         <div className="card overflow-x-auto">
           <table className="w-full text-left text-sm">
-            <thead className="border-b border-line text-xs uppercase tracking-wide text-ink/50">
+            <thead className="border-b border-line text-xs uppercase tracking-wide text-ink/70">
               <tr>
                 <th className="px-4 py-3">Horodatage</th>
                 <th className="px-4 py-3">Acteur</th>
@@ -40,7 +40,7 @@ export default async function AdminAuditPage() {
                   <td className="px-4 py-3 text-ink/70">{l.actorName ?? l.actorId ?? "—"}</td>
                   <td className="px-4 py-3"><span className="badge bg-primary-soft text-primary">{l.action}</span></td>
                   <td className="px-4 py-3 text-ink/70">{l.entity}{l.entityId ? ` · ${l.entityId}` : ""}</td>
-                  <td className="px-4 py-3 text-ink/60">{l.changes ? JSON.stringify(l.changes) : "—"}</td>
+                  <td className="px-4 py-3 text-ink/70">{l.changes ? JSON.stringify(l.changes) : "—"}</td>
                 </tr>
               ))}
             </tbody>

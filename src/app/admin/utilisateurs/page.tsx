@@ -29,11 +29,11 @@ export default async function AdminUtilisateursPage() {
             <div className="min-w-0">
               <p className="font-semibold text-ink">
                 {u.fullName || "Sans nom"}
-                {u.id === me.id && <span className="font-normal text-ink/60"> (vous)</span>}
+                {u.id === me.id && <span className="font-normal text-ink/70"> (vous)</span>}
               </p>
               <p className="break-all text-sm text-ink/70">{u.email}</p>
               <p className="mt-1 text-sm text-ink/70">{u.roles.map((r) => ROLE_LABELS[r]).join(", ") || "Aucun rôle"}</p>
-              <p className="mt-1 text-xs text-ink/60">
+              <p className="mt-1 text-xs text-ink/70">
                 {!u.active
                   ? "Compte désactivé"
                   : !u.hasPassword

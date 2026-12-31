@@ -24,7 +24,7 @@ export function CenterCard({ center }: { center: Center }) {
 
       <div className="mt-3 flex flex-wrap gap-2">
         <CoverageBadge level={center.coverageLevel} />
-        {center.handlesChildren && <span className="badge bg-accent-soft text-accent">Prise en charge enfants</span>}
+        {center.handlesChildren && <span className="badge bg-accent-soft text-accent-hover">Prise en charge enfants</span>}
       </div>
 
       {center.hours && (

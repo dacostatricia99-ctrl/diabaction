@@ -25,7 +25,7 @@ export function ResourcesAdminTable({ initial }: { initial: ResourceSummary[] })
   return (
     <div className="card overflow-x-auto">
       <table className="w-full text-left text-sm">
-        <thead className="border-b border-line text-xs uppercase tracking-wide text-ink/50">
+        <thead className="border-b border-line text-xs uppercase tracking-wide text-ink/70">
           <tr>
             <th className="px-4 py-3">Ressource</th>
             <th className="px-4 py-3">Catégorie</th>
@@ -45,7 +45,7 @@ export function ResourcesAdminTable({ initial }: { initial: ResourceSummary[] })
                 {r.hasContent ? (
                   <span className="badge-success">En ligne</span>
                 ) : (
-                  <span className="badge bg-accent-soft text-accent">À rédiger</span>
+                  <span className="badge bg-accent-soft text-accent-hover">À rédiger</span>
                 )}
               </td>
               <td className="px-4 py-3 text-ink/70">{r.availableOffline ? "Oui" : "—"}</td>

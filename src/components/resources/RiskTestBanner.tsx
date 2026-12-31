@@ -7,7 +7,7 @@ export function RiskTestBanner() {
   return (
     <div className="card flex flex-col gap-4 border-l-4 border-accent p-5 sm:flex-row sm:items-center sm:justify-between">
       <div className="flex items-start gap-3">
-        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-accent-soft text-accent">
+        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-accent-soft text-accent-hover">
           <Icon name="heart" width={22} height={22} />
         </span>
         <div>

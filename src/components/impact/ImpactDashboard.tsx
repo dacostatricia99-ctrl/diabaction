@@ -14,7 +14,7 @@ export async function ImpactDashboard({ basePath, period }: { basePath: string; 
       <ImpactFilters basePath={basePath} period={period} />
 
       <section>
-        <h2 className="mb-3 text-sm font-bold uppercase tracking-wide text-ink/50">
+        <h2 className="mb-3 text-sm font-bold uppercase tracking-wide text-ink/70">
           Synthèse · {periodLabel(period)}
         </h2>
         <KpiGrid kpis={kpis} />
@@ -23,11 +23,11 @@ export async function ImpactDashboard({ basePath, period }: { basePath: string; 
       {eventsByMonth.some((m) => m.value > 0) ? (
         <BarChart title="Événements organisés par mois" unit="événement(s)" data={eventsByMonth} />
       ) : (
-        <p className="card p-5 text-sm text-ink/60">Aucun événement organisé sur cette période.</p>
+        <p className="card p-5 text-sm text-ink/70">Aucun événement organisé sur cette période.</p>
       )}
 
       <section>
-        <h2 className="mb-3 text-sm font-bold uppercase tracking-wide text-ink/50">
+        <h2 className="mb-3 text-sm font-bold uppercase tracking-wide text-ink/70">
           Centres par département
         </h2>
         <DepartmentTable rows={departments} />

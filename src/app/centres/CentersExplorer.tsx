@@ -134,18 +134,19 @@ export function CentersExplorer({ centers: allCenters }: { centers: Center[] }) 
         </div>
       </div>
 
-      <p className="mb-4 text-sm text-ink/60" aria-live="polite">
+      <p className="mb-4 text-sm text-ink/70" aria-live="polite">
         {results.length} centre{results.length > 1 ? "s" : ""} trouvé{results.length > 1 ? "s" : ""}
         {userPos ? " · triés par distance" : ""}
       </p>
 
+      <h2 className="sr-only">Liste des centres</h2>
       <div className="grid gap-4 sm:grid-cols-2">
         {results.map((c) => (
           <CenterCard key={c.slug} center={c} />
         ))}
       </div>
       {results.length === 0 && (
-        <p className="card p-6 text-center text-ink/60">Aucun centre ne correspond à votre recherche.</p>
+        <p className="card p-6 text-center text-ink/70">Aucun centre ne correspond à votre recherche.</p>
       )}
     </div>
   );

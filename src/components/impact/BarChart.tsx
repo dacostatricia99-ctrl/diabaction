@@ -47,7 +47,7 @@ export function BarChart({
           );
         })}
       </svg>
-      <div className="mt-2 flex justify-between text-[10px] text-ink/50">
+      <div className="mt-2 flex justify-between text-[10px] text-ink/70">
         {data.map((d, i) =>
           i % Math.ceil(data.length / 6) === 0 ? <span key={d.label}>{d.label}</span> : <span key={d.label} />
         )}

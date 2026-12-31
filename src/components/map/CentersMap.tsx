@@ -67,6 +67,7 @@ export default function CentersMap({ centers, selectedSlug, userPosition }: Prop
       {userPosition && (
         <Marker
           position={userPosition}
+          title="Votre position"
           icon={L.divIcon({
             className: "",
             html: `<span style="display:block;width:16px;height:16px;border-radius:50%;background:#2F855A;border:3px solid #fff;box-shadow:0 0 0 2px #2F855A"></span>`,
@@ -79,7 +80,7 @@ export default function CentersMap({ centers, selectedSlug, userPosition }: Prop
       )}
 
       {centers.map((c) => (
-        <Marker key={c.slug} position={[c.lat, c.lng]} icon={pinIcon(c.slug === selectedSlug)}>
+        <Marker key={c.slug} position={[c.lat, c.lng]} title={c.name} icon={pinIcon(c.slug === selectedSlug)}>
           <Popup>
             <strong className="block text-[13px]">{c.name}</strong>
             <span className="text-[12px] text-gray-600">{c.address}</span>

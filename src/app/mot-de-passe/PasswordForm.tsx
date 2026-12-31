@@ -68,7 +68,7 @@ export function PasswordForm() {
           autoComplete="new-password"
           className={inputClass}
         />
-        <span className="text-xs text-ink/60">12 caractères minimum. Une phrase facile à retenir convient très bien.</span>
+        <span className="text-xs text-ink/70">12 caractères minimum. Une phrase facile à retenir convient très bien.</span>
       </label>
       <label className="flex flex-col gap-1 text-sm">
         <span className="font-semibold text-ink">Confirmer le mot de passe</span>

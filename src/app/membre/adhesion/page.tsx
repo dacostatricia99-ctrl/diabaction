@@ -28,23 +28,23 @@ export default async function MembreAdhesionPage() {
         </div>
         <dl className="grid gap-4 p-5 sm:grid-cols-2 text-sm">
           <div>
-            <dt className="text-ink/50">Statut</dt>
+            <dt className="text-ink/70">Statut</dt>
             <dd className="font-semibold text-ink">{membershipStatusLabels[membership.status]}</dd>
           </div>
           <div>
-            <dt className="text-ink/50">Offre</dt>
+            <dt className="text-ink/70">Offre</dt>
             <dd className="font-semibold text-ink">{membership.tier}</dd>
           </div>
           <div>
-            <dt className="text-ink/50">Membre depuis</dt>
+            <dt className="text-ink/70">Membre depuis</dt>
             <dd className="font-semibold text-ink">{fullDate(membership.since)}</dd>
           </div>
           <div>
-            <dt className="text-ink/50">Cotisation valable jusqu'au</dt>
+            <dt className="text-ink/70">Cotisation valable jusqu'au</dt>
             <dd className="font-semibold text-ink">{fullDate(membership.validUntil)}</dd>
           </div>
           <div className="sm:col-span-2">
-            <dt className="text-ink/50">Centre de rattachement</dt>
+            <dt className="text-ink/70">Centre de rattachement</dt>
             <dd className="font-semibold text-ink">
               {center ? (
                 <Link href={`/centres/${center.slug}`} className="text-primary hover:underline">

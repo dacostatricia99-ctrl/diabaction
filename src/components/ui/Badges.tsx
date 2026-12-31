@@ -15,8 +15,8 @@ export function ProductStatusBadge({ status }: { status: ProductStatus }) {
     status === "disponible"
       ? "bg-success-soft text-success"
       : status === "stock_limite"
-        ? "bg-accent-soft text-accent"
-        : "bg-canvas text-ink/60";
+        ? "bg-accent-soft text-accent-hover"
+        : "bg-canvas text-ink/70";
   // Pas de quantité : seul le statut est affiché.
   return <span className={`badge ${tone}`}>{productStatusLabels[status]}</span>;
 }

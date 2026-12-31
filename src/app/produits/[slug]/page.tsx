@@ -66,7 +66,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="border-b border-line pb-3">
-      <dt className="text-xs font-semibold uppercase tracking-wide text-ink/50">{label}</dt>
+      <dt className="text-xs font-semibold uppercase tracking-wide text-ink/70">{label}</dt>
       <dd className="mt-1 text-ink">{children}</dd>
     </div>
   );

@@ -98,7 +98,7 @@ export function PushOptIn() {
     }
   }
 
-  if (state === "loading") return <div className="card p-6 text-sm text-ink/60">Chargement…</div>;
+  if (state === "loading") return <div className="card p-6 text-sm text-ink/70">Chargement…</div>;
 
   if (state === "unsupported") {
     return (

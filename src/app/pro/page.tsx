@@ -35,7 +35,7 @@ export default async function ProHome() {
               <Icon name={l.icon} width={20} height={20} />
             </span>
             <p className="mt-3 font-semibold text-ink">{l.label}</p>
-            <p className="text-sm text-ink/60">{l.note}</p>
+            <p className="text-sm text-ink/70">{l.note}</p>
           </Link>
         ))}
       </section>

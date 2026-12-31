@@ -47,7 +47,7 @@ export function MetricsEditor({ initial }: { initial: MetricRow[] }) {
   return (
     <div className="card overflow-x-auto">
       <table className="w-full text-left text-sm">
-        <thead className="border-b border-line text-xs uppercase tracking-wide text-ink/50">
+        <thead className="border-b border-line text-xs uppercase tracking-wide text-ink/70">
           <tr>
             <th className="px-3 py-3 sm:px-4">Indicateur</th>
             <th className="px-3 py-3 sm:px-4">Valeur</th>

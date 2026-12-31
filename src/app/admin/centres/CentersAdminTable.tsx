@@ -29,7 +29,7 @@ export function CentersAdminTable({ initial }: { initial: Center[] }) {
   return (
     <div className="card overflow-x-auto">
       <table className="w-full text-left text-sm">
-        <thead className="border-b border-line text-xs uppercase tracking-wide text-ink/50">
+        <thead className="border-b border-line text-xs uppercase tracking-wide text-ink/70">
           <tr>
             <th className="px-4 py-3">Centre</th>
             <th className="px-4 py-3">Ville</th>

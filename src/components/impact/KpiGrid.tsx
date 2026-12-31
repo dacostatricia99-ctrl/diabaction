@@ -8,12 +8,12 @@ export function KpiGrid({ kpis }: { kpis: ImpactKpi[] }) {
       {kpis.map((k) => (
         <div key={k.key} className="card p-4">
           {k.value === null ? (
-            <p className="text-base font-semibold leading-8 text-ink/50">Non renseigné</p>
+            <p className="text-base font-semibold leading-8 text-ink/70">Non renseigné</p>
           ) : (
             <p className="text-2xl font-extrabold text-primary">{k.value.toLocaleString("fr-FR")}</p>
           )}
           <p className="text-sm text-ink/70">{k.label}</p>
-          {k.asOf && <p className="mt-1 text-xs text-ink/50">Total au {shortDate(k.asOf)}</p>}
+          {k.asOf && <p className="mt-1 text-xs text-ink/70">Total au {shortDate(k.asOf)}</p>}
         </div>
       ))}
     </div>

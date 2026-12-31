@@ -17,7 +17,7 @@ export default function NotificationsPage() {
       />
       <div className="container-page max-w-xl py-8">
         <PushOptIn />
-        <p className="mt-4 text-xs text-ink/50">
+        <p className="mt-4 text-xs text-ink/70">
           Les notifications nécessitent votre autorisation. Nous n'envoyons aucune information commerciale.
           Voir notre politique de <a href="/confidentialite" className="text-primary hover:underline">confidentialité</a>.
         </p>

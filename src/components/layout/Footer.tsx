@@ -63,7 +63,7 @@ export function Footer() {
         </div>
       </div>
       <div className="border-t border-line">
-        <div className="container-page flex flex-wrap items-center justify-between gap-2 py-4 text-xs text-ink/60">
+        <div className="container-page flex flex-wrap items-center justify-between gap-2 py-4 text-xs text-ink/70">
           <p>© {new Date().getFullYear()} Diabaction Congo. Produits accessibles à tous selon un modèle de tarif solidaire.</p>
           <Link href="/confidentialite" className="font-semibold hover:text-primary">
             Confidentialité & données personnelles

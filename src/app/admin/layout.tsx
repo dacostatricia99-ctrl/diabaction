@@ -30,7 +30,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           </Link>
           <div className="flex items-center gap-4">
             <span className="hidden text-sm text-ink/70 sm:inline">
-              {user.name} · <span className="text-ink/50">{user.roles.join(", ")}</span>
+              {user.name} · <span className="text-ink/70">{user.roles.join(", ")}</span>
             </span>
             <Link href="/" className="text-sm text-ink/70 hover:text-primary">Voir le site</Link>
             <LogoutButton />

@@ -63,7 +63,7 @@ export default async function ContactPage() {
                 href={mailLink(contact.email)}
                 className="card flex items-center gap-3 p-4 hover:shadow-float"
               >
-                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-accent-soft text-accent">
+                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-accent-soft text-accent-hover">
                   <Icon name="mail" width={22} height={22} />
                 </span>
                 <span>

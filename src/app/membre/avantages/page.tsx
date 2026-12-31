@@ -43,7 +43,7 @@ export default async function MembreAvantagesPage() {
           <div className="card mt-3 overflow-x-auto">
             <table className="w-full min-w-[420px] text-left text-sm">
               <thead>
-                <tr className="border-b border-line text-ink/60">
+                <tr className="border-b border-line text-ink/70">
                   <th className="px-4 py-3 font-semibold">Produit</th>
                   <th className="px-4 py-3 font-semibold">Accès public</th>
                   <th className="px-4 py-3 font-semibold">Avantage membre</th>
@@ -66,7 +66,7 @@ export default async function MembreAvantagesPage() {
               </tbody>
             </table>
           </div>
-          <p className="mt-2 text-xs text-ink/50">
+          <p className="mt-2 text-xs text-ink/70">
             Aucune quantité ni prix exact n'est communiqué en ligne. Renseignez-vous auprès de votre centre.
           </p>
         </section>

@@ -156,7 +156,7 @@ export function EntityForm({
                   className="min-h-[44px] rounded-lg border border-line px-3"
                 />
               )}
-              {f.help && <span className="text-xs text-ink/50">{f.help}</span>}
+              {f.help && <span className="text-xs text-ink/70">{f.help}</span>}
             </label>
           );
         })}

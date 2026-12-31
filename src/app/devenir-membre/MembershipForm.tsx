@@ -77,7 +77,7 @@ export function MembershipForm() {
       <button type="submit" disabled={status === "sending"} className="btn-accent w-full sm:w-auto">
         {status === "sending" ? "Envoi…" : "Envoyer ma demande"}
       </button>
-      <p className="text-xs text-ink/50">
+      <p className="text-xs text-ink/70">
         Vos informations servent uniquement au traitement de votre demande d'adhésion.
       </p>
     </form>

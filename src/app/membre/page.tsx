@@ -15,7 +15,7 @@ export default async function MembreHome() {
     membership.status === "active"
       ? "bg-primary-soft text-primary"
       : membership.status === "a_renouveler"
-      ? "bg-accent-soft text-accent"
+      ? "bg-accent-soft text-accent-hover"
       : "bg-canvas text-ink/70";
 
   return (
@@ -27,19 +27,19 @@ export default async function MembreHome() {
         <div className="card p-5 lg:col-span-2">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wide text-ink/50">Adhésion</p>
+              <p className="text-xs font-semibold uppercase tracking-wide text-ink/70">Adhésion</p>
               <p className="mt-1 font-bold text-ink">{membership.tier}</p>
-              <p className="mt-1 text-sm text-ink/60">N° {membership.memberId}</p>
+              <p className="mt-1 text-sm text-ink/70">N° {membership.memberId}</p>
             </div>
             <span className={`badge ${statusTone}`}>{membershipStatusLabels[membership.status]}</span>
           </div>
           <dl className="mt-4 grid gap-3 sm:grid-cols-2 text-sm">
             <div>
-              <dt className="text-ink/50">Cotisation valable jusqu'au</dt>
+              <dt className="text-ink/70">Cotisation valable jusqu'au</dt>
               <dd className="font-semibold text-ink">{fullDate(membership.validUntil)}</dd>
             </div>
             <div>
-              <dt className="text-ink/50">Centre de rattachement</dt>
+              <dt className="text-ink/70">Centre de rattachement</dt>
               <dd className="font-semibold text-ink">{center?.name ?? "—"}</dd>
             </div>
           </dl>
