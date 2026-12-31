@@ -442,17 +442,6 @@ export const membershipRequestsDemo: MembershipRequestDemo[] = [
   { id: "mr-3", lastName: "Loubaki", firstName: "Sarah", phone: "+242060000003", city: "Dolisie", status: "acceptee", createdAt: "2026-06-08" },
 ];
 
-export const metricsDemo = [
-  { key: "active_centers", label: "Centres actifs", value: 4 },
-  { key: "screenings_done", label: "Dépistages réalisés", value: 1280 },
-  { key: "events_count", label: "Événements", value: 24 },
-  { key: "participants", label: "Participants", value: 3650 },
-  { key: "children_supported", label: "Enfants accompagnés", value: 210 },
-  { key: "members", label: "Membres", value: 540 },
-  { key: "geo_coverage", label: "Départements couverts", value: 6 },
-  { key: "professionals_trained", label: "Professionnels formés", value: 95 },
-];
-
 export const requestStatusLabels: Record<MembershipRequestDemo["status"], string> = {
   nouvelle: "Nouvelle",
   en_traitement: "En traitement",

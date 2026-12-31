@@ -1,7 +1,7 @@
 // Seed — RBAC + référentiels + données de démonstration.
 // Exécution : npm run prisma:seed (nécessite DATABASE_URL + base migrée).
 // Production : npm run prisma:seed -- --prod → sans comptes démo (mots de passe
-// publics), ni faux indicateurs, demandes d'adhésion ou partenaires.
+// publics), ni fausses demandes d'adhésion ou partenaires.
 // Le super-admin se crée ensuite avec : npm run admin:create -- <email>
 import { PrismaClient } from "@prisma/client";
 import {
@@ -17,7 +17,6 @@ import {
   products,
   resources,
   childrenProgram,
-  metricsDemo,
   membershipRequestsDemo,
 } from "../src/data/demo";
 import { partners } from "../src/data/impact";
@@ -193,15 +192,7 @@ async function seedProgram() {
   console.log("✓ Programme enfants");
 }
 
-async function seedMetricsAndRequests() {
-  const periodStart = new Date("2026-01-01");
-  const periodEnd = new Date("2026-06-30");
-  for (const m of metricsDemo) {
-    const existing = await prisma.metric.findFirst({ where: { key: m.key, periodStart, periodEnd, departmentId: null } });
-    if (!existing) {
-      await prisma.metric.create({ data: { key: m.key, periodStart, periodEnd, value: m.value } });
-    }
-  }
+async function seedRequests() {
   for (const r of membershipRequestsDemo) {
     const existing = await prisma.membershipRequest.findFirst({ where: { phone: r.phone, lastName: r.lastName } });
     if (!existing) {
@@ -210,7 +201,7 @@ async function seedMetricsAndRequests() {
       });
     }
   }
-  console.log(`✓ Indicateurs: ${metricsDemo.length}, demandes: ${membershipRequestsDemo.length}`);
+  console.log(`✓ Demandes: ${membershipRequestsDemo.length}`);
 }
 
 async function seedPartners() {
@@ -235,7 +226,7 @@ async function main() {
   await seedResources();
   await seedProgram();
   if (!PROD) {
-    await seedMetricsAndRequests();
+    await seedRequests();
     await seedPartners();
   }
   console.log("✓ Seed terminé.");

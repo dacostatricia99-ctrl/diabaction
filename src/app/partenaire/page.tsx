@@ -2,21 +2,17 @@ import Link from "next/link";
 import { requirePermission } from "@/lib/auth/guards";
 import { PERMISSIONS } from "@/lib/rbac";
 import { Icon } from "@/components/ui/Icon";
-import { isPeriodKey, departmentsCovered, type PeriodKey } from "@/data/impact";
+import { parsePeriod } from "@/data/impact";
 import { ImpactDashboard } from "@/components/impact/ImpactDashboard";
 
 export default async function PartenaireHome({
   searchParams,
 }: {
-  searchParams: { periode?: string; departement?: string };
+  searchParams: { periode?: string };
 }) {
   await requirePermission(PERMISSIONS.DASHBOARD_VIEW_AGGREGATED, "/partenaire");
 
-  const period: PeriodKey = isPeriodKey(searchParams.periode) ? searchParams.periode : "12m";
-  const department =
-    searchParams.departement && departmentsCovered.includes(searchParams.departement as never)
-      ? searchParams.departement
-      : "all";
+  const period = parsePeriod(searchParams.periode);
 
   return (
     <div>
@@ -32,11 +28,11 @@ export default async function PartenaireHome({
         </Link>
       </div>
 
-      <ImpactDashboard basePath="/partenaire" period={period} department={department} />
+      <ImpactDashboard basePath="/partenaire" period={period} />
 
       <p className="mt-6 rounded-card border border-line bg-primary-soft px-4 py-3 text-xs text-ink/70">
-        Programme national avec une capacité renforcée à Brazzaville. Les indicateurs présentés sont
-        agrégés et ne contiennent aucune donnée nominative ou médicale individuelle.
+        Centres et événements : contenus publiés sur le site. Autres indicateurs : totaux nationaux
+        validés par l'équipe Diabaction. Aucune donnée nominative ou médicale individuelle.
       </p>
     </div>
   );

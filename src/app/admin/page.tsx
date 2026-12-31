@@ -3,7 +3,8 @@ import { requirePermission } from "@/lib/auth/guards";
 import { sessionCan } from "@/lib/auth/session";
 import { PERMISSIONS } from "@/lib/rbac";
 import { AdminPageHeader } from "@/components/admin/AdminPage";
-import { metricsDemo } from "@/data/demo";
+import { getImpact } from "@/lib/repo/impact";
+import { KpiGrid } from "@/components/impact/KpiGrid";
 import { countNewMembershipRequests } from "@/lib/repo/requests";
 import { listAuditLogs } from "@/lib/audit";
 
@@ -15,17 +16,24 @@ export default async function AdminHome() {
     return null;
   });
 
+  const impact = await getImpact("12m").catch((err) => {
+    console.error("[admin] lecture des indicateurs échouée:", err);
+    return null;
+  });
+
   return (
     <div>
       <AdminPageHeader title={`Bonjour, ${user.name}`} description="Vue d'ensemble de la plateforme." />
 
-      <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        {metricsDemo.slice(0, 4).map((m) => (
-          <div key={m.key} className="card p-4">
-            <p className="text-2xl font-extrabold text-primary">{m.value.toLocaleString("fr-FR")}</p>
-            <p className="text-sm text-ink/70">{m.label}</p>
-          </div>
-        ))}
+      <section>
+        <h2 className="mb-3 text-sm font-bold uppercase tracking-wide text-ink/50">
+          Impact · 12 derniers mois
+        </h2>
+        {impact ? (
+          <KpiGrid kpis={impact.kpis} />
+        ) : (
+          <p className="card p-4 text-sm text-ink/60">Indicateurs indisponibles pour le moment.</p>
+        )}
       </section>
 
       <div className="mt-6 grid gap-6 lg:grid-cols-2">

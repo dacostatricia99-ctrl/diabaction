@@ -14,7 +14,7 @@ Plateforme numérique de lutte contre le diabète en République du Congo.
 - **Espace admin** : CRUD centres/événements/produits/ressources (création, modification, archivage), adhésions, indicateurs d'impact (saisie/validation), partenaires (activer/suspendre), notifications push ciblées ; **super-admin** : utilisateurs, rôles, paramètres, **journal d'audit**.
 - **Espace membre** : adhésion, avantages & tarifs préférentiels, profil.
 - **Espace professionnel** : ressources pro, protocoles, formations, profil.
-- **Espace partenaire** : tableau de bord d'impact agrégé (filtres période/département), exports CSV & PDF, profil.
+- **Espace partenaire** : tableau de bord d'impact agrégé (centres et événements comptés en base, autres totaux saisis par l'admin), exports CSV & PDF, profil.
 
 ## Lancer l'application
 

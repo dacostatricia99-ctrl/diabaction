@@ -1,67 +1,36 @@
-import {
-  impactKpis,
-  seriesForPeriod,
-  departmentRows,
-  departmentsCovered,
-  monthLabel,
-  periods,
-  type PeriodKey,
-} from "@/data/impact";
+import { periodLabel, type PeriodKey } from "@/data/impact";
+import { getImpact } from "@/lib/repo/impact";
 import { KpiGrid } from "@/components/impact/KpiGrid";
 import { BarChart } from "@/components/impact/BarChart";
 import { DepartmentTable } from "@/components/impact/DepartmentTable";
 import { ImpactFilters } from "@/components/impact/ImpactFilters";
 
 /** Tableau de bord d'impact agrégé, réutilisé par l'espace partenaire et l'admin. */
-export function ImpactDashboard({
-  basePath,
-  period,
-  department,
-}: {
-  basePath: string;
-  period: PeriodKey;
-  department: string;
-}) {
-  const kpis = impactKpis(period, department);
-  const series = seriesForPeriod(period);
-  const rows = departmentRows(department);
-  const periodLabel = periods.find((p) => p.key === period)?.label ?? "";
+export async function ImpactDashboard({ basePath, period }: { basePath: string; period: PeriodKey }) {
+  const { kpis, eventsByMonth, departments } = await getImpact(period);
 
   return (
     <div className="space-y-6">
-      <ImpactFilters
-        basePath={basePath}
-        period={period}
-        department={department}
-        departments={departmentsCovered}
-      />
+      <ImpactFilters basePath={basePath} period={period} />
 
       <section>
         <h2 className="mb-3 text-sm font-bold uppercase tracking-wide text-ink/50">
-          Synthèse · {periodLabel}
-          {department !== "all" && ` · ${department}`}
+          Synthèse · {periodLabel(period)}
         </h2>
         <KpiGrid kpis={kpis} />
       </section>
 
-      <section className="grid gap-4 lg:grid-cols-2">
-        <BarChart
-          title="Dépistages par mois"
-          unit="dépistages"
-          data={series.map((p) => ({ label: monthLabel(p.month), value: p.screenings }))}
-        />
-        <BarChart
-          title="Participants par mois"
-          unit="participants"
-          data={series.map((p) => ({ label: monthLabel(p.month), value: p.participants }))}
-        />
-      </section>
+      {eventsByMonth.some((m) => m.value > 0) ? (
+        <BarChart title="Événements organisés par mois" unit="événement(s)" data={eventsByMonth} />
+      ) : (
+        <p className="card p-5 text-sm text-ink/60">Aucun événement organisé sur cette période.</p>
+      )}
 
       <section>
         <h2 className="mb-3 text-sm font-bold uppercase tracking-wide text-ink/50">
-          Répartition par département
+          Centres par département
         </h2>
-        <DepartmentTable rows={rows} />
+        <DepartmentTable rows={departments} />
       </section>
     </div>
   );

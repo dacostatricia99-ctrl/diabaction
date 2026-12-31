@@ -2,10 +2,11 @@ import { NextResponse } from "next/server";
 import { guardApi } from "@/lib/auth/apiGuard";
 import { PERMISSIONS } from "@/lib/rbac";
 import { addAuditLog } from "@/lib/audit";
-import { updateMetric } from "@/lib/repo/metrics";
+import { isManualMetricKey } from "@/data/impact";
+import { setMetric } from "@/lib/repo/metrics";
 
 // PATCH /api/v1/admin/metrics — saisie/validation d'un indicateur agrégé.
-// Persiste dans la table `metrics` (ou overlay démo), action auditée.
+// `value` : total national cumulé (entier), ou null pour « non renseigné ». Audité.
 export async function PATCH(req: Request) {
   const guard = await guardApi(PERMISSIONS.METRICS_MANAGE);
   if ("response" in guard) return guard.response;
@@ -18,13 +19,24 @@ export async function PATCH(req: Request) {
   }
 
   const key = String(body.key ?? "");
-  const value = Number(body.value);
-  if (!Number.isFinite(value) || value < 0) {
-    return NextResponse.json({ data: null, error: "Valeur invalide." }, { status: 400 });
-  }
-  const ok = await updateMetric(key, value);
-  if (!ok) {
+  if (!isManualMetricKey(key)) {
     return NextResponse.json({ data: null, error: "Indicateur introuvable." }, { status: 404 });
+  }
+  const value = body.value;
+  if (value !== null && !(typeof value === "number" && Number.isSafeInteger(value) && value >= 0)) {
+    return NextResponse.json(
+      { data: null, error: "Saisissez un nombre entier positif." },
+      { status: 400 }
+    );
+  }
+  try {
+    await setMetric(key, value);
+  } catch (err) {
+    console.error("[admin] indicateur non enregistré:", err);
+    return NextResponse.json(
+      { data: null, error: "Enregistrement impossible pour le moment. Réessayez." },
+      { status: 503 }
+    );
   }
 
   await addAuditLog({
