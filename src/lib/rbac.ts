@@ -22,6 +22,15 @@ export const ROLE_LABELS: Record<RoleKey, string> = {
   ROLE_SUPER_ADMIN: "Super-administrateur",
 };
 
+/** Rôles attribuables à un compte (un visiteur n'a pas de compte). */
+export const ASSIGNABLE_ROLES: RoleKey[] = [
+  ROLES.MEMBER,
+  ROLES.HEALTH_PROFESSIONAL,
+  ROLES.PARTNER,
+  ROLES.ADMIN,
+  ROLES.SUPER_ADMIN,
+];
+
 // Toutes les permissions atomiques de la plateforme.
 export const PERMISSIONS = {
   // Lecture publique

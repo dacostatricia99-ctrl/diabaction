@@ -1,4 +1,4 @@
-import { scryptSync, timingSafeEqual } from "crypto";
+import { createHash, randomBytes, scryptSync, timingSafeEqual } from "crypto";
 import { ROLES, type RoleKey } from "@/lib/rbac";
 
 // Comptes de démonstration. En production : table `users` + `user_roles` (Prisma).
@@ -60,6 +60,17 @@ export const demoUsers: DemoUser[] = [
     roles: [ROLES.PARTNER],
   },
 ];
+
+/** Hash scrypt `salt:hash` d'un nouveau mot de passe. */
+export function hashPassword(password: string): string {
+  const salt = randomBytes(16).toString("hex");
+  return `${salt}:${scryptSync(password, salt, 64).toString("hex")}`;
+}
+
+/** Empreinte du hash enregistré : change à chaque nouveau mot de passe. */
+export function passwordVersion(stored: string | null): string {
+  return createHash("sha256").update(stored ?? "").digest("hex").slice(0, 16);
+}
 
 /** Vérifie un mot de passe contre un hash scrypt `salt:hash`, à temps constant. */
 export function verifyPassword(password: string, stored: string): boolean {

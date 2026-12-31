@@ -22,6 +22,7 @@
 ### Authentifié — SSR, protégé RBAC
 ```
 /connexion  /deconnexion
+/mot-de-passe             Choix du mot de passe à partir d'un lien créé par le super-admin
 /membre                   Espace membre : profil, statut d'adhésion, avantages, tarifs préférentiels
 /pro                      Espace pro : accueil et profil (documents, protocoles et formations : à venir)
 /partenaire               Tableau de bord agrégé + exports PDF/Excel
@@ -39,7 +40,7 @@
 /admin/programmes-enfants Textes du programme + centres participants (lecture)
 /admin/indicateurs        Saisie/validation des metrics
 /admin/partenaires        Gestion des comptes partenaires
-/admin/utilisateurs       (SUPER_ADMIN) gestion utilisateurs
+/admin/utilisateurs       (SUPER_ADMIN) comptes : création, rôles, lien de mot de passe, désactivation
 /admin/roles              (SUPER_ADMIN) rôles & permissions
 /admin/parametres         (SUPER_ADMIN) configuration plateforme
 /admin/audit              (SUPER_ADMIN) journal d'audit
@@ -65,6 +66,7 @@ Pagination par curseur ; `?fields=` pour charges partielles ; filtres en query.
 | GET | `/geo/departments` · `/geo/cities` | Référentiel pour filtres | public |
 | POST | `/membership-requests` | Demande d'adhésion (Zod, idempotent, rate-limit) | `membership.request` |
 | POST | `/contact` | Message de contact (rate-limit) | `contact.send` |
+| POST | `/auth/password` | Choix du mot de passe avec un lien signé (usage unique, rate-limit) | lien valide |
 
 ### Authentifié
 | Méthode | Endpoint | Permission |
@@ -92,7 +94,8 @@ Pagination par curseur ; `?fields=` pour charges partielles ; filtres en query.
 ### Super-admin
 | Méthode | Endpoint | Permission |
 |--------|----------|------------|
-| CRUD | `/admin/users[/{id}]` (+ `/{id}/roles`) | `users.manage` |
+| POST/PUT | `/admin/users[/{id}]` | `users.manage` |
+| POST | `/admin/users/{id}/status` · `/admin/users/{id}/password-link` | `users.manage` |
 | CRUD | `/admin/roles[/{id}]` · `/admin/permissions` | `roles.manage` / `permissions.manage` |
 | GET/PATCH | `/admin/settings` | `platform.configure` |
 | GET | `/admin/audit-logs` | `audit_logs.view` |

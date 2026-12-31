@@ -83,6 +83,8 @@ Légende : ✅ autorisé · ➖ non applicable · ❌ interdit explicite.
 
 - **Sessions** httpOnly + SameSite=Lax, rotation, expiration ; CSRF token sur mutations.
 - Options de connexion : **OTP par e-mail/SMS** (adapté au contexte, pas de mot de passe à mémoriser) ou mot de passe **Argon2id**.
+- **Comptes créés par le super-admin** (`/admin/utilisateurs`), sans mot de passe : la personne le choisit elle-même via un lien signé, valable 72 h et une seule fois. Le jeton est placé après `#`, donc absent des journaux serveur.
+- Le compte est relu en base à chaque requête : désactivation, retrait de rôle et changement de mot de passe s'appliquent aux sessions déjà ouvertes.
 - Verrouillage progressif + rate-limit sur les tentatives.
 - Pas de compte exigé pour les services essentiels (visiteur).
 

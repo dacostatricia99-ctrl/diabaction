@@ -15,6 +15,8 @@ import type { CenterInput } from "@/lib/repo/centers";
 import type { EventInput } from "@/lib/repo/events";
 import type { ProductInput } from "@/lib/repo/products";
 import type { ResourceInput } from "@/lib/repo/resources";
+import type { UserInput } from "@/lib/repo/users";
+import { ASSIGNABLE_ROLES } from "@/lib/rbac";
 
 export type Parsed<T> = { input: T } | { error: string };
 
@@ -210,4 +212,17 @@ export function parseResourceInput(body: Record<string, unknown>): Parsed<Resour
       mediaUrl: mediaUrl || undefined,
     },
   };
+}
+
+export function parseUserInput(body: Record<string, unknown>): Parsed<UserInput> {
+  const input: UserInput = {
+    fullName: str(body.fullName),
+    email: str(body.email).toLowerCase(),
+    roles: ASSIGNABLE_ROLES.filter((r) => list(body.roles).includes(r)),
+  };
+  if (!input.fullName) return { error: "Le nom est requis." };
+  if (input.fullName.length > 120) return { error: "Nom trop long (120 caractères maximum)." };
+  if (input.email.length > 200 || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(input.email)) return { error: "Email invalide." };
+  if (!input.roles.length) return { error: "Choisissez au moins un rôle." };
+  return { input };
 }
