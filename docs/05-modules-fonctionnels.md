@@ -68,7 +68,7 @@ Téléphone (tap-to-call), WhatsApp (deep-link), e-mail, formulaire. Accessible 
 - **Événements** : cycle de statut `brouillon → publié → terminé | annulé`.
 - **Adhésions** : `nouvelle → en_traitement → acceptée | refusée` ; l'acceptation peut créer un compte `MEMBER` + `membership`.
 - **Indicateurs** : saisie/validation des `metrics` agrégés qui alimentent le tableau de bord et les exports partenaires.
-- **Programme enfants** : édition du contenu + gestion des centres participants (`program_centers`).
+- **Programme enfants** : édition des textes, listes et FAQ (`children_programs`, une seule ligne). Centres participants : ceux cochés « Prend en charge les enfants ».
 
 ---
 

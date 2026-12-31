@@ -4,11 +4,13 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import type { FieldDef } from "@/lib/adminForms";
 import { RichTextField } from "@/components/admin/RichTextField";
+import { FaqField, type FaqItem } from "@/components/admin/FaqField";
 
-type Values = Record<string, string | number | boolean>;
+type Values = Record<string, string | number | boolean | FaqItem[] | string[]>;
 
 /** Formulaire CRUD générique piloté par un schéma de champs.
- *  Crée (POST) ou modifie (PUT) une entité puis revient à la liste. */
+ *  Crée (POST) ou modifie (PUT) une entité puis revient à la liste. Avec
+ *  `publicPage`, reste sur place et propose de voir la page modifiée. */
 export function EntityForm({
   fields,
   initial,
@@ -16,6 +18,7 @@ export function EntityForm({
   action,
   backTo,
   submitLabel,
+  publicPage,
 }: {
   fields: FieldDef[];
   initial: Values;
@@ -23,13 +26,16 @@ export function EntityForm({
   action: string;
   backTo: string;
   submitLabel: string;
+  publicPage?: string;
 }) {
   const router = useRouter();
   const [values, setValues] = useState<Values>(initial);
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
+  const [saved, setSaved] = useState(false);
 
-  function set(name: string, value: string | boolean) {
+  function set(name: string, value: string | boolean | FaqItem[]) {
+    setSaved(false);
     setValues((v) => ({ ...v, [name]: value }));
   }
 
@@ -37,6 +43,7 @@ export function EntityForm({
     e.preventDefault();
     setSaving(true);
     setError("");
+    setSaved(false);
     try {
       const res = await fetch(action, {
         method,
@@ -47,6 +54,12 @@ export function EntityForm({
       if (!res.ok) {
         setError(json.error ?? "Enregistrement impossible.");
         setSaving(false);
+        return;
+      }
+      if (publicPage) {
+        setSaving(false);
+        setSaved(true);
+        router.refresh();
         return;
       }
       router.push(backTo);
@@ -88,6 +101,17 @@ export function EntityForm({
               />
             );
           }
+          if (f.type === "faq") {
+            return (
+              <FaqField
+                key={f.name}
+                id={id}
+                label={f.label}
+                value={(values[f.name] as FaqItem[]) ?? []}
+                onChange={(v) => set(f.name, v)}
+              />
+            );
+          }
           const wrapCls = `flex flex-col gap-1 text-sm ${f.full || f.type === "textarea" ? "sm:col-span-2" : ""}`;
           return (
             <label key={f.name} htmlFor={id} className={wrapCls}>
@@ -99,7 +123,7 @@ export function EntityForm({
                 <textarea
                   id={id}
                   required={f.required}
-                  rows={3}
+                  rows={f.rows ?? 3}
                   value={String(values[f.name] ?? "")}
                   onChange={(e) => set(f.name, e.target.value)}
                   className="rounded-lg border border-line px-3 py-2"
@@ -139,6 +163,15 @@ export function EntityForm({
       </div>
 
       {error && <p className="mt-4 text-sm text-accent">{error}</p>}
+      {saved && (
+        <p role="status" className="mt-4 text-sm font-semibold text-success">
+          Enregistré.{" "}
+          {/* Lien simple : recharge la page, sans version gardée par le navigateur. */}
+          <a href={publicPage} className="text-primary underline">
+            Voir la page
+          </a>
+        </p>
+      )}
 
       <div className="mt-6 flex gap-3">
         <button type="submit" disabled={saving} className="btn-primary">

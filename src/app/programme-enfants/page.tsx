@@ -2,20 +2,19 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Icon } from "@/components/ui/Icon";
-import { childrenProgram } from "@/data/demo";
+import { getChildrenProgram } from "@/lib/repo/childrenProgram";
 import { listCenters } from "@/lib/repo/centers";
 
 // Rafraîchi à chaque écriture admin (publishChange) ; délai de secours sinon.
 export const revalidate = 300;
 
-export const metadata: Metadata = {
-  title: "Programme enfants 0–18 ans",
-  description:
-    "Programme national de prise en charge des enfants diabétiques (0–18 ans), avec une capacité renforcée à Brazzaville.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const p = await getChildrenProgram();
+  return { title: p.title, description: p.presentation };
+}
 
 export default async function ProgrammeEnfantsPage() {
-  const p = childrenProgram;
+  const p = await getChildrenProgram();
   // Centres participants : ceux cochés « Prend en charge les enfants » dans l'admin.
   const participating = (await listCenters()).filter((c) => c.handlesChildren);
   return (
@@ -49,17 +48,19 @@ export default async function ProgrammeEnfantsPage() {
           </ul>
         </section>
 
-        <section className="mt-10">
-          <h2 className="text-lg font-extrabold text-ink">Questions fréquentes</h2>
-          <div className="mt-3 space-y-3">
-            {p.faq.map((item) => (
-              <details key={item.q} className="card p-4">
-                <summary className="cursor-pointer font-semibold text-ink">{item.q}</summary>
-                <p className="mt-2 text-sm text-ink/70">{item.a}</p>
-              </details>
-            ))}
-          </div>
-        </section>
+        {p.faq.length > 0 && (
+          <section className="mt-10">
+            <h2 className="text-lg font-extrabold text-ink">Questions fréquentes</h2>
+            <div className="mt-3 space-y-3">
+              {p.faq.map((item, i) => (
+                <details key={i} className="card p-4">
+                  <summary className="cursor-pointer font-semibold text-ink">{item.q}</summary>
+                  <p className="mt-2 whitespace-pre-line text-sm text-ink/70">{item.a}</p>
+                </details>
+              ))}
+            </div>
+          </section>
+        )}
 
         <div className="mt-10 flex flex-wrap gap-3">
           <Link href="/contact" className="btn-primary">
@@ -85,13 +86,14 @@ function Block({
   ordered?: boolean;
   icon: string;
 }) {
+  if (items.length === 0) return null;
   const ListTag = ordered ? "ol" : "ul";
   return (
     <section className="card p-5">
       <h2 className="text-lg font-bold text-ink">{title}</h2>
       <ListTag className="mt-3 space-y-2">
-        {items.map((it) => (
-          <li key={it} className="flex items-start gap-2 text-sm text-ink/80">
+        {items.map((it, i) => (
+          <li key={i} className="flex items-start gap-2 text-sm text-ink/80">
             <span className="mt-0.5 text-primary">
               <Icon name={icon} width={16} height={16} />
             </span>
