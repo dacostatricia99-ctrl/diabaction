@@ -10,7 +10,7 @@ import {
 
 /** Session courante (server components, route handlers). */
 export async function getSession(): Promise<SessionUser | null> {
-  const token = cookies().get(SESSION_COOKIE)?.value;
+  const token = (await cookies()).get(SESSION_COOKIE)?.value;
   if (!token) return null;
   return verifySessionToken(token);
 }

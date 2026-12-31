@@ -8,9 +8,9 @@ import { getProduct } from "@/lib/repo/products";
 
 export const metadata = { title: "Modifier le produit" };
 
-export default async function ModifierProduitPage({ params }: { params: { slug: string } }) {
+export default async function ModifierProduitPage({ params }: { params: Promise<{ slug: string }> }) {
   await requirePermission(PERMISSIONS.PRODUCTS_MANAGE);
-  const product = await getProduct(params.slug);
+  const product = await getProduct((await params).slug);
   if (!product) notFound();
 
   return (

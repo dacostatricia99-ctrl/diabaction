@@ -8,7 +8,7 @@
 
 | Niveau | Mécanisme |
 |--------|-----------|
-| **Routes** | Middleware Next.js : redirige/`403` selon les rôles requis par segment (`/admin/*`, `/partenaire/*`, `/pro/*`, `/membre/*`). |
+| **Routes** | Proxy Next.js (`src/proxy.ts`) : redirige/`403` selon les rôles requis par segment (`/admin/*`, `/partenaire/*`, `/pro/*`, `/membre/*`). |
 | **API** | Garde sur chaque Route Handler : `requirePermission('events.publish')`. |
 | **Composants** | `<Can permission="centers.manage">…</Can>` : masque les actions non autorisées (UI). |
 | **Données** | Filtres au niveau service/requête : un partenaire ne reçoit **que** des agrégats ; aucune projection de champs nominatifs. |

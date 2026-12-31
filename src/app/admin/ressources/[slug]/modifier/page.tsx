@@ -8,9 +8,9 @@ import { getResource } from "@/lib/repo/resources";
 
 export const metadata = { title: "Modifier la ressource" };
 
-export default async function ModifierRessourcePage({ params }: { params: { slug: string } }) {
+export default async function ModifierRessourcePage({ params }: { params: Promise<{ slug: string }> }) {
   await requirePermission(PERMISSIONS.RESOURCES_MANAGE);
-  const resource = await getResource(params.slug);
+  const resource = await getResource((await params).slug);
   if (!resource) notFound();
 
   return (

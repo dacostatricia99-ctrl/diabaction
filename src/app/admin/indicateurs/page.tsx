@@ -11,12 +11,12 @@ export const metadata = { title: "Indicateurs" };
 export default async function AdminIndicateursPage({
   searchParams,
 }: {
-  searchParams: { periode?: string };
+  searchParams: Promise<{ periode?: string }>;
 }) {
   await requirePermission(PERMISSIONS.METRICS_MANAGE);
   const metrics = await listMetrics();
 
-  const period = parsePeriod(searchParams.periode);
+  const period = parsePeriod((await searchParams).periode);
 
   return (
     <div>

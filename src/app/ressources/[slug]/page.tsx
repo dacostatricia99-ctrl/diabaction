@@ -12,14 +12,14 @@ export async function generateStaticParams() {
   return (await listResources()).map((r) => ({ slug: r.slug }));
 }
 
-export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
-  const resource = await getResource(params.slug);
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const resource = await getResource((await params).slug);
   if (!resource) return { title: "Ressource introuvable" };
   return { title: resource.title, description: resource.summary };
 }
 
-export default async function ResourceDetailPage({ params }: { params: { slug: string } }) {
-  const resource = await getResource(params.slug);
+export default async function ResourceDetailPage({ params }: { params: Promise<{ slug: string }> }) {
+  const resource = await getResource((await params).slug);
   if (!resource) notFound();
 
   return (

@@ -9,7 +9,8 @@ const STATUSES: PartnerStatus[] = ["actif", "suspendu"];
 
 // PATCH /api/v1/admin/partners/:id/status — activer / suspendre un partenaire.
 // Persiste dans la table `partners` (ou overlay démo), action auditée.
-export async function PATCH(req: Request, { params }: { params: { id: string } }) {
+export async function PATCH(req: Request, { params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
   const guard = await guardApi(PERMISSIONS.PARTNERS_MANAGE);
   if ("response" in guard) return guard.response;
 
@@ -24,7 +25,7 @@ export async function PATCH(req: Request, { params }: { params: { id: string } }
   if (!STATUSES.includes(status)) {
     return NextResponse.json({ data: null, error: "Statut invalide." }, { status: 400 });
   }
-  const ok = await setPartnerStatus(params.id, status);
+  const ok = await setPartnerStatus(id, status);
   if (!ok) {
     return NextResponse.json({ data: null, error: "Partenaire introuvable." }, { status: 404 });
   }
@@ -34,9 +35,9 @@ export async function PATCH(req: Request, { params }: { params: { id: string } }
     actorName: guard.user.name,
     action: "partner_status",
     entity: "partners",
-    entityId: params.id,
+    entityId: id,
     changes: { status },
   });
 
-  return NextResponse.json({ data: { id: params.id, status }, error: null });
+  return NextResponse.json({ data: { id, status }, error: null });
 }

@@ -5,7 +5,7 @@
 Plateforme numérique de lutte contre le diabète en République du Congo.
 
 > **Statut** : Lots 0–6 complets — site public PWA, carte Leaflet, auth JWT + RBAC 6 rôles, espaces **admin / membre / professionnel / partenaire**, **CRUD complet audité** (centres, événements, produits, ressources), tableau de bord d'impact + exports CSV/PDF, **notifications Web Push** (VAPID), durcissement (CSP/HSTS/rate-limit) et RGPD. Persistance **PostgreSQL/PostGIS** (Prisma) avec repli automatique sur les données de démo, **migrations versionnées** et seed reproductible. Typecheck/build au vert.
-> **Stack** : Next.js 14 (App Router, PWA) + PostgreSQL/PostGIS + Prisma + Auth.js (JWT) + Leaflet + web-push.
+> **Stack** : Next.js 16 (App Router, PWA) + PostgreSQL/PostGIS + Prisma + Auth.js (JWT) + Leaflet + web-push.
 > **Principes directeurs** : simplicité, rapidité, accessibilité, faible consommation de données, utilité immédiate pour le patient.
 
 ## Fonctionnalités
@@ -76,7 +76,7 @@ Page **/connexion** → redirection selon le rôle. Comptes de démonstration :
 | `pro@diabaction.cg` | `Pro1234!` | professionnel de santé | `/pro` |
 | `partenaire@diabaction.cg` | `Partenaire1234!` | partenaire (agrégés uniquement) | `/partenaire` |
 
-RBAC appliqué sur middleware (routes), API, composants (`<Can>`) et données. Toute action admin
+RBAC appliqué sur `src/proxy.ts` (routes), API, composants (`<Can>`) et données. Toute action admin
 écrit dans le **journal d'audit** (`/admin/audit`, réservé super-admin).
 
 > ⚠️ Mots de passe de **démonstration** : à changer impérativement avant toute mise en ligne.

@@ -12,14 +12,14 @@ export async function generateStaticParams() {
   return (await listProducts()).map((p) => ({ slug: p.slug }));
 }
 
-export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
-  const product = await getProduct(params.slug);
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const product = await getProduct((await params).slug);
   if (!product) return { title: "Produit introuvable" };
   return { title: product.name, description: product.description };
 }
 
-export default async function ProductDetailPage({ params }: { params: { slug: string } }) {
-  const product = await getProduct(params.slug);
+export default async function ProductDetailPage({ params }: { params: Promise<{ slug: string }> }) {
+  const product = await getProduct((await params).slug);
   if (!product) notFound();
 
   return (

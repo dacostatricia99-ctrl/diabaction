@@ -4,7 +4,7 @@
 
 | Couche | Choix | Pourquoi (au regard des contraintes 2G/3G, PWA, offline, faible data) |
 |--------|-------|------------------------------------------------------------------------|
-| Front + rendu | **Next.js 14+ (App Router, React)** | SSG/ISR pour des pages publiques pré-rendues et légères ; SSR pour l'admin ; streaming ; un seul langage TS du front à l'API. |
+| Front + rendu | **Next.js 16 (App Router, React)** | SSG/ISR pour des pages publiques pré-rendues et légères ; SSR pour l'admin ; streaming ; un seul langage TS du front à l'API. |
 | PWA | **next-pwa / Workbox** | Service worker, manifest, install Android, stratégies de cache offline. |
 | API | **Next.js Route Handlers (REST versionné `/api/v1`)** | API-first sans serveur séparé à maintenir ; mutualise le déploiement. |
 | ORM | **Prisma** | Schéma typé, migrations, lisibilité du modèle relationnel. |
