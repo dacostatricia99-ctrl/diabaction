@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-# Image de production Diabaction Congo (Next.js 14 + Prisma).
+# Image de production Diabaction Congo (Next.js 16 + Prisma).
 # Build multi-étapes ; les migrations sont appliquées au démarrage (entrypoint).
 
 FROM node:20-slim AS base

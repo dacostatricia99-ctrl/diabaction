@@ -9,9 +9,9 @@ import { getEvent } from "@/lib/repo/events";
 
 export const metadata = { title: "Modifier l'événement" };
 
-export default async function ModifierEvenementPage({ params }: { params: { slug: string } }) {
+export default async function ModifierEvenementPage({ params }: { params: Promise<{ slug: string }> }) {
   await requirePermission(PERMISSIONS.EVENTS_MANAGE);
-  const event = await getEvent(params.slug);
+  const event = await getEvent((await params).slug);
   if (!event) notFound();
 
   return (

@@ -11,11 +11,11 @@ export const metadata: Metadata = { title: "Exports" };
 export default async function PartenaireExportsPage({
   searchParams,
 }: {
-  searchParams: { periode?: string };
+  searchParams: Promise<{ periode?: string }>;
 }) {
   await requirePermission(PERMISSIONS.REPORTS_EXPORT, "/partenaire");
 
-  const period = parsePeriod(searchParams.periode);
+  const period = parsePeriod((await searchParams).periode);
 
   const qs = `periode=${period}`;
 

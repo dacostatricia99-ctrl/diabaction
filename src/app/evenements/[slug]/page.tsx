@@ -14,14 +14,14 @@ export async function generateStaticParams() {
   return (await listPublishedEvents()).map((e) => ({ slug: e.slug }));
 }
 
-export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
-  const event = await getEvent(params.slug);
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const event = await getEvent((await params).slug);
   if (!event || event.status !== "publie") return { title: "Événement introuvable" };
   return { title: event.title, description: event.description };
 }
 
-export default async function EventDetailPage({ params }: { params: { slug: string } }) {
-  const event = await getEvent(params.slug);
+export default async function EventDetailPage({ params }: { params: Promise<{ slug: string }> }) {
+  const event = await getEvent((await params).slug);
   if (!event || event.status !== "publie") notFound();
   // Ville ajoutée seulement si le lieu ne la mentionne pas déjà.
   const place =

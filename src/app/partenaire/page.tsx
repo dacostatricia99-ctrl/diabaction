@@ -8,11 +8,11 @@ import { ImpactDashboard } from "@/components/impact/ImpactDashboard";
 export default async function PartenaireHome({
   searchParams,
 }: {
-  searchParams: { periode?: string };
+  searchParams: Promise<{ periode?: string }>;
 }) {
   await requirePermission(PERMISSIONS.DASHBOARD_VIEW_AGGREGATED, "/partenaire");
 
-  const period = parsePeriod(searchParams.periode);
+  const period = parsePeriod((await searchParams).periode);
 
   return (
     <div>

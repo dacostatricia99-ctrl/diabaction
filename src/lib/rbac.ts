@@ -1,6 +1,6 @@
 // RBAC centralisé — voir docs/03-rbac-securite.md
 // Source de vérité unique : rôles, permissions et matrice. Réutilisé par le seed,
-// les gardes d'API, le middleware et les composants <Can>.
+// les gardes d'API, le proxy et les composants <Can>.
 
 export const ROLES = {
   VISITOR: "ROLE_VISITOR",

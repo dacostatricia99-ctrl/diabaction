@@ -7,7 +7,8 @@ import { updateProduct } from "@/lib/repo/products";
 import { parseProductInput } from "@/lib/repo/parse";
 
 // PUT /api/v1/admin/products/:id — modification d'un produit (:id = slug).
-export async function PUT(req: Request, { params }: { params: { id: string } }) {
+export async function PUT(req: Request, { params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
   const guard = await guardApi(PERMISSIONS.PRODUCTS_MANAGE);
   if ("response" in guard) return guard.response;
 
@@ -20,7 +21,7 @@ export async function PUT(req: Request, { params }: { params: { id: string } }) 
   const parsed = parseProductInput(body);
   if ("error" in parsed) return NextResponse.json({ data: null, error: parsed.error }, { status: 400 });
 
-  const change = await publishChange(() => updateProduct(params.id, parsed.input));
+  const change = await publishChange(() => updateProduct(id, parsed.input));
   if ("response" in change) return change.response;
   if (!change.result) return NextResponse.json({ data: null, error: "Produit introuvable." }, { status: 404 });
 
@@ -29,7 +30,7 @@ export async function PUT(req: Request, { params }: { params: { id: string } }) 
     actorName: guard.user.name,
     action: "update",
     entity: "products",
-    entityId: params.id,
+    entityId: id,
   });
-  return NextResponse.json({ data: { slug: params.id }, error: null });
+  return NextResponse.json({ data: { slug: id }, error: null });
 }

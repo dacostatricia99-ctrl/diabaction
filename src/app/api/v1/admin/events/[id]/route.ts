@@ -7,7 +7,8 @@ import { updateEvent } from "@/lib/repo/events";
 import { parseEventInput } from "@/lib/repo/parse";
 
 // PUT /api/v1/admin/events/:id — modification d'un événement (:id = slug).
-export async function PUT(req: Request, { params }: { params: { id: string } }) {
+export async function PUT(req: Request, { params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
   const guard = await guardApi(PERMISSIONS.EVENTS_MANAGE);
   if ("response" in guard) return guard.response;
 
@@ -20,7 +21,7 @@ export async function PUT(req: Request, { params }: { params: { id: string } }) 
   const parsed = parseEventInput(body);
   if ("error" in parsed) return NextResponse.json({ data: null, error: parsed.error }, { status: 400 });
 
-  const change = await publishChange(() => updateEvent(params.id, parsed.input));
+  const change = await publishChange(() => updateEvent(id, parsed.input));
   if ("response" in change) return change.response;
   if (!change.result) return NextResponse.json({ data: null, error: "Événement introuvable." }, { status: 404 });
 
@@ -29,7 +30,7 @@ export async function PUT(req: Request, { params }: { params: { id: string } }) 
     actorName: guard.user.name,
     action: "update",
     entity: "events",
-    entityId: params.id,
+    entityId: id,
   });
-  return NextResponse.json({ data: { slug: params.id }, error: null });
+  return NextResponse.json({ data: { slug: id }, error: null });
 }

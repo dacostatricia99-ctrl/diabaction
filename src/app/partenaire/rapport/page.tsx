@@ -16,11 +16,11 @@ export const metadata: Metadata = { title: "Rapport d'impact" };
 export default async function PartenaireRapportPage({
   searchParams,
 }: {
-  searchParams: { periode?: string };
+  searchParams: Promise<{ periode?: string }>;
 }) {
   const user = await requirePermission(PERMISSIONS.REPORTS_EXPORT, "/partenaire");
 
-  const period = parsePeriod(searchParams.periode);
+  const period = parsePeriod((await searchParams).periode);
 
   const { kpis, departments } = await getImpact(period);
 

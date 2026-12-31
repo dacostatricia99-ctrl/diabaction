@@ -41,6 +41,16 @@ const nextConfig = {
     ];
     return [
       { source: "/:path*", headers: securityHeaders },
+      // Hors Vercel (qui envoie déjà cet en-tête), Next autoriserait le navigateur à
+      // afficher une page publique périmée après une modification dans l'admin.
+      ...(process.env.VERCEL
+        ? []
+        : [
+            {
+              source: "/((?!(?:_next|api|admin|membre|pro|partenaire)(?:/|$)).*)",
+              headers: [{ key: "Cache-Control", value: "public, max-age=0, must-revalidate" }],
+            },
+          ]),
       // Le service worker doit pouvoir contrôler toute la portée.
       { source: "/sw.js", headers: [{ key: "Cache-Control", value: "no-cache" }] },
     ];

@@ -9,7 +9,8 @@ import type { EventStatus } from "@/data/demo";
 const STATUSES = ["brouillon", "publie", "termine", "annule"];
 
 // PATCH /api/v1/admin/events/:id/status — changement de statut d'un événement.
-export async function PATCH(req: Request, { params }: { params: { id: string } }) {
+export async function PATCH(req: Request, { params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
   const guard = await guardApi(PERMISSIONS.EVENTS_MANAGE);
   if ("response" in guard) return guard.response;
 
@@ -24,7 +25,7 @@ export async function PATCH(req: Request, { params }: { params: { id: string } }
     return NextResponse.json({ data: null, error: "Statut invalide." }, { status: 400 });
   }
 
-  const change = await publishChange(() => setEventStatus(params.id, status as EventStatus));
+  const change = await publishChange(() => setEventStatus(id, status as EventStatus));
   if ("response" in change) return change.response;
   if (!change.result) {
     return NextResponse.json({ data: null, error: "Événement introuvable." }, { status: 404 });
@@ -35,9 +36,9 @@ export async function PATCH(req: Request, { params }: { params: { id: string } }
     actorName: guard.user.name,
     action: "status_change",
     entity: "events",
-    entityId: params.id,
+    entityId: id,
     changes: { status },
   });
 
-  return NextResponse.json({ data: { id: params.id, status }, error: null });
+  return NextResponse.json({ data: { id, status }, error: null });
 }

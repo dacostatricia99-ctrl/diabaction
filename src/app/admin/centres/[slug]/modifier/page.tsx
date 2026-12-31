@@ -8,9 +8,9 @@ import { getCenter } from "@/lib/repo/centers";
 
 export const metadata = { title: "Modifier le centre" };
 
-export default async function ModifierCentrePage({ params }: { params: { slug: string } }) {
+export default async function ModifierCentrePage({ params }: { params: Promise<{ slug: string }> }) {
   await requirePermission(PERMISSIONS.CENTERS_MANAGE);
-  const center = await getCenter(params.slug);
+  const center = await getCenter((await params).slug);
   if (!center) notFound();
 
   return (

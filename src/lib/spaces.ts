@@ -1,9 +1,9 @@
 // Espaces connectés (Lot 3) — source de vérité unique pour les zones privées,
 // la redirection post-connexion par rôle et la navigation des espaces membre/pro.
-// Réutilisé par le middleware, le chrome public, le login et les layouts d'espace.
+// Réutilisé par le proxy (src/proxy.ts), le chrome public, le login et les layouts d'espace.
 import { ROLES, PERMISSIONS, type RoleKey, type PermissionKey } from "@/lib/rbac";
 
-// Zones nécessitant une session (chrome public masqué, garde middleware).
+// Zones nécessitant une session (chrome public masqué, garde du proxy).
 export const PRIVATE_PREFIXES = ["/admin", "/membre", "/pro", "/partenaire"] as const;
 
 /** Le chemin appartient-il à une zone privée (espace connecté ou admin) ? */

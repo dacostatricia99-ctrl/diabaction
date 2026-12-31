@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { SESSION_COOKIE, verifySessionToken } from "@/lib/auth/session";
 import { can, PERMISSIONS, type PermissionKey } from "@/lib/rbac";
 
-// Garde de routes au niveau du middleware (Edge). Le contrôle fin (composants,
+// Garde de routes avant le rendu (proxy Next.js). Le contrôle fin (composants,
 // données) reste appliqué côté serveur — voir docs/03-rbac-securite.md.
 const RULES: { prefix: string; permission: PermissionKey }[] = [
   { prefix: "/admin", permission: PERMISSIONS.CENTERS_MANAGE },
@@ -11,7 +11,7 @@ const RULES: { prefix: string; permission: PermissionKey }[] = [
   { prefix: "/partenaire", permission: PERMISSIONS.DASHBOARD_VIEW_AGGREGATED },
 ];
 
-export async function middleware(req: NextRequest) {
+export async function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl;
   const rule = RULES.find((r) => pathname === r.prefix || pathname.startsWith(`${r.prefix}/`));
   if (!rule) return NextResponse.next();

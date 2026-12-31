@@ -15,14 +15,14 @@ export async function generateStaticParams() {
   return (await listCenters()).map((c) => ({ slug: c.slug }));
 }
 
-export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
-  const center = await getCenter(params.slug);
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const center = await getCenter((await params).slug);
   if (!center) return { title: "Centre introuvable" };
   return { title: center.name, description: center.description };
 }
 
-export default async function CenterDetailPage({ params }: { params: { slug: string } }) {
-  const center = await getCenter(params.slug);
+export default async function CenterDetailPage({ params }: { params: Promise<{ slug: string }> }) {
+  const center = await getCenter((await params).slug);
   if (!center) notFound();
   const products = (await listProducts()).filter((p) => center.products.includes(p.slug));
 
