@@ -7,7 +7,8 @@ import { UpcomingBadge } from "@/components/ui/Badges";
 import { timeRange } from "@/lib/format";
 
 /** Ligne d'événement avec pastille date — voir « Prochains dépistages » du mockup. */
-export function EventRow({ event }: { event: EventItem }) {
+export function EventRow({ event, past = false }: { event: EventItem; past?: boolean }) {
+  const place = event.locationLabel || event.city;
   return (
     <article className="flex items-start gap-3 border-b border-line py-4 last:border-b-0">
       <DatePill iso={event.startsAt} />
@@ -18,12 +19,14 @@ export function EventRow({ event }: { event: EventItem }) {
               {event.title}
             </Link>
           </h3>
-          <UpcomingBadge />
+          {past ? <span className="badge-muted">Terminé</span> : <UpcomingBadge />}
         </div>
-        <p className="mt-1 inline-flex items-center gap-1 text-sm text-ink/70">
-          <Icon name="map-pin" width={15} height={15} /> {event.locationLabel}
-        </p>
-        <p className="mt-0.5 inline-flex items-center gap-1 text-sm text-ink/70">
+        {place && (
+          <p className="mt-1 flex items-center gap-1 text-sm text-ink/70">
+            <Icon name="map-pin" width={15} height={15} className="shrink-0" /> {place}
+          </p>
+        )}
+        <p className="mt-0.5 flex items-center gap-1 text-sm text-ink/70">
           <Icon name="clock" width={15} height={15} /> {timeRange(event.startsAt, event.endsAt)}
         </p>
         <span className="mt-2 inline-block badge bg-primary-soft text-primary">

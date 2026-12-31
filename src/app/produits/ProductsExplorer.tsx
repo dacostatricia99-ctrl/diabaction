@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { products, type ProductCategory } from "@/data/demo";
+import { type Product, type ProductCategory } from "@/data/demo";
 import { ProductCard } from "@/components/cards/ProductCard";
 
 const ALL = "Tous";
@@ -13,7 +13,7 @@ const categoryLabels: Record<ProductCategory, string> = {
   consommables: "Consommables",
 };
 
-export function ProductsExplorer() {
+export function ProductsExplorer({ products }: { products: Product[] }) {
   const [category, setCategory] = useState<string>(ALL);
   const categories = [ALL, ...Array.from(new Set(products.map((p) => p.category)))];
   const results = category === ALL ? products : products.filter((p) => p.category === category);

@@ -27,9 +27,11 @@ export function CenterCard({ center }: { center: Center }) {
         {center.handlesChildren && <span className="badge bg-accent-soft text-accent">Prise en charge enfants</span>}
       </div>
 
-      <p className="mt-3 inline-flex items-center gap-1 text-sm text-ink/70">
-        <Icon name="clock" width={16} height={16} /> {center.hours}
-      </p>
+      {center.hours && (
+        <p className="mt-3 inline-flex items-center gap-1 text-sm text-ink/70">
+          <Icon name="clock" width={16} height={16} /> {center.hours}
+        </p>
+      )}
 
       <div className="mt-4">
         <ContactActions

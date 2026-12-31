@@ -1,6 +1,6 @@
 /* Service worker Diabaction Congo — offline partiel & faible bande passante.
    Stratégies : voir docs/01-architecture-technique.md §3. */
-const VERSION = "v3";
+const VERSION = "v4";
 const SHELL_CACHE = `shell-${VERSION}`;
 const RUNTIME_CACHE = `runtime-${VERSION}`;
 const TILE_CACHE = `tiles-${VERSION}`;
@@ -39,6 +39,9 @@ self.addEventListener("fetch", (event) => {
 
   const url = new URL(request.url);
 
+  // Espaces connectés et API : jamais de cache (données privées ou à jour).
+  if (url.origin === self.location.origin && /^\/(api|admin|membre|pro|partenaire)(\/|$)/.test(url.pathname)) return;
+
   // Tuiles carte : CacheFirst, limité.
   if (isTile(url.href)) {
     event.respondWith(
@@ -53,7 +56,7 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Navigation/HTML : StaleWhileRevalidate avec repli hors ligne sur l'accueil.
+  // Navigation/HTML : réseau d'abord, avec repli hors ligne sur l'accueil.
   if (request.mode === "navigate") {
     event.respondWith(
       caches.open(RUNTIME_CACHE).then(async (cache) => {
@@ -69,8 +72,9 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Assets statiques : StaleWhileRevalidate.
-  if (url.origin === self.location.origin) {
+  // Assets statiques : StaleWhileRevalidate. Les données de page (RSC) passent au
+  // réseau : les mettre en cache afficherait un contenu périmé après une modification.
+  if (url.origin === self.location.origin && /^\/_next\/static\/|\.(png|svg|ico|webmanifest)$/.test(url.pathname)) {
     event.respondWith(
       caches.open(RUNTIME_CACHE).then(async (cache) => {
         const hit = await cache.match(request);

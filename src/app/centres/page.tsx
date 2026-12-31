@@ -3,6 +3,9 @@ import { PageHeader } from "@/components/ui/PageHeader";
 import { listCenters } from "@/lib/repo/centers";
 import { CentersExplorer } from "./CentersExplorer";
 
+// Rafraîchi à chaque écriture admin (publishChange) ; délai de secours sinon.
+export const revalidate = 300;
+
 export const metadata: Metadata = {
   title: "Trouver un centre",
   description:

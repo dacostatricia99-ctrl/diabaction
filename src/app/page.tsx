@@ -6,15 +6,19 @@ import { RiskTestBanner } from "@/components/resources/RiskTestBanner";
 import { CenterCard } from "@/components/cards/CenterCard";
 import { EventRow } from "@/components/cards/EventRow";
 import { ProductCard } from "@/components/cards/ProductCard";
-import { products, valueProps } from "@/data/demo";
+import { valueProps } from "@/data/demo";
 import { listCenters } from "@/lib/repo/centers";
-import { listPublishedEvents } from "@/lib/repo/events";
+import { listAgenda } from "@/lib/repo/events";
+import { listProducts } from "@/lib/repo/products";
+
+// Rafraîchi à chaque écriture admin (publishChange) ; délai de secours sinon.
+export const revalidate = 300;
 
 const valueIcons = ["shield", "heart", "users", "graduation"] as const;
 
 export default async function HomePage() {
-  const [centers, published] = await Promise.all([listCenters(), listPublishedEvents()]);
-  const nextEvents = published.slice(0, 3);
+  const [centers, agenda, products] = await Promise.all([listCenters(), listAgenda(), listProducts()]);
+  const nextEvents = agenda.upcoming.slice(0, 3);
   const nearbyCenter = centers[0];
 
   return (
@@ -93,6 +97,9 @@ export default async function HomePage() {
             {nextEvents.map((e) => (
               <EventRow key={e.slug} event={e} />
             ))}
+            {nextEvents.length === 0 && (
+              <p className="py-4 text-sm text-ink/60">Aucun événement à venir pour le moment.</p>
+            )}
           </div>
           <Link
             href="/evenements"

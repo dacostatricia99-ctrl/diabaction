@@ -1,21 +1,25 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { resources, findResource, resourceCategoryLabels, resourceFormatLabels } from "@/data/demo";
+import { resourceCategoryLabels, resourceFormatLabels } from "@/data/demo";
+import { getResource, listResources } from "@/lib/repo/resources";
 import { Icon } from "@/components/ui/Icon";
 
-export function generateStaticParams() {
-  return resources.map((r) => ({ slug: r.slug }));
+// Rafraîchi à chaque écriture admin (publishChange) ; délai de secours sinon.
+export const revalidate = 300;
+
+export async function generateStaticParams() {
+  return (await listResources()).map((r) => ({ slug: r.slug }));
 }
 
-export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
-  const resource = findResource(params.slug);
+export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
+  const resource = await getResource(params.slug);
   if (!resource) return { title: "Ressource introuvable" };
   return { title: resource.title, description: resource.summary };
 }
 
-export default function ResourceDetailPage({ params }: { params: { slug: string } }) {
-  const resource = findResource(params.slug);
+export default async function ResourceDetailPage({ params }: { params: { slug: string } }) {
+  const resource = await getResource(params.slug);
   if (!resource) notFound();
 
   return (

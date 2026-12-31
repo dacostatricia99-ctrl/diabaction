@@ -2,14 +2,31 @@
 
 const MONTHS_SHORT = ["JANV", "FÉVR", "MARS", "AVR", "MAI", "JUIN", "JUIL", "AOÛT", "SEPT", "OCT", "NOV", "DÉC"];
 
+// Heure du Congo (UTC+1 toute l'année), quel que soit le fuseau du serveur ou du visiteur.
+const TIME_ZONE = "Africa/Brazzaville";
+const CONGO_OFFSET = "+01:00";
+const CONGO_OFFSET_MS = 3600_000;
+
+/** ISO → valeur d'un <input type="datetime-local"> à l'heure du Congo. */
+export function isoToCongoInput(iso?: string): string {
+  return iso ? new Date(+new Date(iso) + CONGO_OFFSET_MS).toISOString().slice(0, 16) : "";
+}
+
+/** Valeur d'un <input type="datetime-local"> (heure du Congo) → ISO ; null si invalide. */
+export function congoInputToIso(value: string): string | null {
+  const hasZone = /(Z|[+-]\d{2}:?\d{2})$/.test(value);
+  const d = new Date(hasZone ? value : `${value}${CONGO_OFFSET}`);
+  return Number.isNaN(+d) ? null : d.toISOString();
+}
+
 export function dateParts(iso: string) {
-  const d = new Date(iso);
-  return { day: String(d.getDate()).padStart(2, "0"), month: MONTHS_SHORT[d.getMonth()] };
+  const d = new Date(+new Date(iso) + CONGO_OFFSET_MS);
+  return { day: String(d.getUTCDate()).padStart(2, "0"), month: MONTHS_SHORT[d.getUTCMonth()] };
 }
 
 export function timeRange(startIso: string, endIso?: string) {
   const fmt = (iso: string) =>
-    new Date(iso).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }).replace(":", "h");
+    new Date(iso).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit", timeZone: TIME_ZONE }).replace(":", "h");
   return endIso ? `${fmt(startIso)} – ${fmt(endIso)}` : fmt(startIso);
 }
 
@@ -19,6 +36,7 @@ export function fullDate(iso: string) {
     day: "numeric",
     month: "long",
     year: "numeric",
+    timeZone: TIME_ZONE,
   });
 }
 

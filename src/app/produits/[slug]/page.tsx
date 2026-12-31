@@ -1,22 +1,25 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { products, findProduct } from "@/data/demo";
+import { getProduct, listProducts } from "@/lib/repo/products";
 import { Icon } from "@/components/ui/Icon";
 import { ProductStatusBadge } from "@/components/ui/Badges";
 
-export function generateStaticParams() {
-  return products.map((p) => ({ slug: p.slug }));
+// Rafraîchi à chaque écriture admin (publishChange) ; délai de secours sinon.
+export const revalidate = 300;
+
+export async function generateStaticParams() {
+  return (await listProducts()).map((p) => ({ slug: p.slug }));
 }
 
-export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
-  const product = findProduct(params.slug);
+export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
+  const product = await getProduct(params.slug);
   if (!product) return { title: "Produit introuvable" };
   return { title: product.name, description: product.description };
 }
 
-export default function ProductDetailPage({ params }: { params: { slug: string } }) {
-  const product = findProduct(params.slug);
+export default async function ProductDetailPage({ params }: { params: { slug: string } }) {
+  const product = await getProduct(params.slug);
   if (!product) notFound();
 
   return (

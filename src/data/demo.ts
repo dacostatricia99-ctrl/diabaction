@@ -487,22 +487,3 @@ export const externalResources = {
     },
   ],
 };
-
-// Aides de présentation
-export function findCenter(slug: string) {
-  return centers.find((c) => c.slug === slug);
-}
-export function findEvent(slug: string) {
-  return events.find((e) => e.slug === slug);
-}
-export function findProduct(slug: string) {
-  return products.find((p) => p.slug === slug);
-}
-export function findResource(slug: string) {
-  return resources.find((r) => r.slug === slug);
-}
-export function publishedEvents() {
-  return events
-    .filter((e) => e.status === "publie")
-    .sort((a, b) => +new Date(a.startsAt) - +new Date(b.startsAt));
-}

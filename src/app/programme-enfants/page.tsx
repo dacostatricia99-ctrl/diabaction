@@ -2,7 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Icon } from "@/components/ui/Icon";
-import { childrenProgram, findCenter } from "@/data/demo";
+import { childrenProgram } from "@/data/demo";
+import { listCenters } from "@/lib/repo/centers";
+
+// Rafraîchi à chaque écriture admin (publishChange) ; délai de secours sinon.
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: "Programme enfants 0–18 ans",
@@ -10,8 +14,10 @@ export const metadata: Metadata = {
     "Programme national de prise en charge des enfants diabétiques (0–18 ans), avec une capacité renforcée à Brazzaville.",
 };
 
-export default function ProgrammeEnfantsPage() {
+export default async function ProgrammeEnfantsPage() {
   const p = childrenProgram;
+  // Centres participants : ceux cochés « Prend en charge les enfants » dans l'admin.
+  const participating = (await listCenters()).filter((c) => c.handlesChildren);
   return (
     <>
       <PageHeader eyebrow="Programme enfants" title={p.title} subtitle={p.presentation} />
@@ -32,18 +38,14 @@ export default function ProgrammeEnfantsPage() {
         <section className="mt-10">
           <h2 className="text-lg font-extrabold text-ink">Centres participants</h2>
           <ul className="mt-3 grid gap-3 sm:grid-cols-3">
-            {p.participatingCenters.map((slug) => {
-              const c = findCenter(slug);
-              if (!c) return null;
-              return (
-                <li key={slug} className="card p-4">
+            {participating.map((c) => (
+                <li key={c.slug} className="card p-4">
                   <Link href={`/centres/${c.slug}`} className="font-bold text-ink hover:text-primary">
                     {c.name}
                   </Link>
                   <p className="mt-1 text-sm text-ink/70">{c.address}</p>
                 </li>
-              );
-            })}
+            ))}
           </ul>
         </section>
 

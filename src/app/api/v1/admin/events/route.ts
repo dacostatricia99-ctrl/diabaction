@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { guardApi } from "@/lib/auth/apiGuard";
 import { PERMISSIONS } from "@/lib/rbac";
 import { addAuditLog } from "@/lib/audit";
+import { publishChange } from "@/lib/publish";
 import { createEvent } from "@/lib/repo/events";
 import { parseEventInput } from "@/lib/repo/parse";
 
@@ -19,7 +20,9 @@ export async function POST(req: Request) {
   const parsed = parseEventInput(body);
   if ("error" in parsed) return NextResponse.json({ data: null, error: parsed.error }, { status: 400 });
 
-  const slug = await createEvent(parsed.input);
+  const change = await publishChange(() => createEvent(parsed.input));
+  if ("response" in change) return change.response;
+  const slug = change.result;
   await addAuditLog({
     actorId: guard.user.id,
     actorName: guard.user.name,

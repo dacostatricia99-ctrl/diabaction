@@ -2,16 +2,21 @@ import type { Metadata } from "next";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Icon } from "@/components/ui/Icon";
 import Link from "next/link";
-import { centers, contact } from "@/data/demo";
+import { contact } from "@/data/demo";
+import { listCenters } from "@/lib/repo/centers";
 import { telLink, whatsappLink, mailLink } from "@/lib/format";
 import { ContactForm } from "./ContactForm";
+
+// Rafraîchi à chaque écriture admin (publishChange) ; délai de secours sinon.
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: "Contact",
   description: "Contactez Diabaction Congo et retrouvez nos centres à Brazzaville, Pointe-Noire et Gamboma.",
 };
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const centers = await listCenters();
   return (
     <>
       <PageHeader title="Contact" subtitle="Une question ? Joignez-nous en un clic." />

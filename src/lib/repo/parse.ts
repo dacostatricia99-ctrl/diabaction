@@ -9,6 +9,8 @@ import type {
   ResourceCategory,
   ResourceFormat,
 } from "@/data/demo";
+import { departments } from "@/data/demo";
+import { congoInputToIso } from "@/lib/format";
 import type { CenterInput } from "@/lib/repo/centers";
 import type { EventInput } from "@/lib/repo/events";
 import type { ProductInput } from "@/lib/repo/products";
@@ -55,16 +57,21 @@ export function parseCenterInput(body: Record<string, unknown>): Parsed<CenterIn
   if (!name) return { error: "Le nom est requis." };
   const coverageLevel = str(body.coverageLevel) as CoverageLevel;
   if (!COVERAGE.includes(coverageLevel)) return { error: "Niveau de couverture invalide." };
+  const city = str(body.city);
+  const department = str(body.department);
+  if (!city) return { error: "La ville est requise." };
+  if (!departments.includes(department)) return { error: "Département invalide." };
+  if (!str(body.lat) || !str(body.lng)) return { error: "Coordonnées requises." };
   const lat = num(body.lat);
   const lng = num(body.lng);
-  if (!Number.isFinite(lat) || !Number.isFinite(lng)) return { error: "Coordonnées invalides." };
+  if (!Number.isFinite(lat) || !Number.isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) return { error: "Coordonnées invalides." };
   return {
     input: {
       name,
       description: str(body.description),
       address: str(body.address),
-      city: str(body.city),
-      department: str(body.department),
+      city,
+      department,
       lat,
       lng,
       phone: str(body.phone),
@@ -87,21 +94,23 @@ export function parseEventInput(body: Record<string, unknown>): Parsed<EventInpu
   if (!EVENT_TYPES.includes(type)) return { error: "Type d'événement invalide." };
   const status = str(body.status) as EventStatus;
   if (!EVENT_STATUSES.includes(status)) return { error: "Statut invalide." };
-  const startsAt = str(body.startsAt);
-  if (!startsAt || Number.isNaN(Date.parse(startsAt))) return { error: "Date de début invalide." };
+  const startsAt = congoInputToIso(str(body.startsAt));
+  if (!startsAt) return { error: "Date de début invalide." };
   const endsRaw = str(body.endsAt);
-  if (endsRaw && Number.isNaN(Date.parse(endsRaw))) return { error: "Date de fin invalide." };
+  const endsAt = endsRaw ? congoInputToIso(endsRaw) : undefined;
+  if (endsAt === null) return { error: "Date de fin invalide." };
+  if (endsAt && endsAt < startsAt) return { error: "La fin doit être après le début." };
   const capacityRaw = str(body.capacity);
   const capacity = capacityRaw ? num(body.capacity) : undefined;
-  if (capacity !== undefined && (!Number.isFinite(capacity) || capacity < 0))
+  if (capacity !== undefined && (!Number.isInteger(capacity) || capacity < 0))
     return { error: "Capacité invalide." };
   return {
     input: {
       title,
       description: str(body.description),
       type,
-      startsAt: new Date(startsAt).toISOString(),
-      endsAt: endsRaw ? new Date(endsRaw).toISOString() : undefined,
+      startsAt,
+      endsAt,
       locationLabel: str(body.locationLabel),
       city: str(body.city),
       organizer: str(body.organizer),

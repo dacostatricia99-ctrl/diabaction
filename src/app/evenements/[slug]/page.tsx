@@ -1,24 +1,33 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { events, findEvent, eventTypeLabels } from "@/data/demo";
+import { eventTypeLabels } from "@/data/demo";
+import { getEvent, listPublishedEvents } from "@/lib/repo/events";
 import { Icon } from "@/components/ui/Icon";
 import { ContactActions } from "@/components/ui/ContactActions";
 import { fullDate, timeRange } from "@/lib/format";
 
-export function generateStaticParams() {
-  return events.filter((e) => e.status === "publie").map((e) => ({ slug: e.slug }));
+// Rafraîchi à chaque écriture admin (publishChange) ; délai de secours sinon.
+export const revalidate = 300;
+
+export async function generateStaticParams() {
+  return (await listPublishedEvents()).map((e) => ({ slug: e.slug }));
 }
 
-export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
-  const event = findEvent(params.slug);
-  if (!event) return { title: "Événement introuvable" };
+export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
+  const event = await getEvent(params.slug);
+  if (!event || event.status !== "publie") return { title: "Événement introuvable" };
   return { title: event.title, description: event.description };
 }
 
-export default function EventDetailPage({ params }: { params: { slug: string } }) {
-  const event = findEvent(params.slug);
+export default async function EventDetailPage({ params }: { params: { slug: string } }) {
+  const event = await getEvent(params.slug);
   if (!event || event.status !== "publie") notFound();
+  // Ville ajoutée seulement si le lieu ne la mentionne pas déjà.
+  const place =
+    event.city && !event.locationLabel.includes(event.city)
+      ? [event.locationLabel, event.city].filter(Boolean).join(", ")
+      : event.locationLabel || "À préciser";
 
   return (
     <div className="container-page py-8">
@@ -35,7 +44,7 @@ export default function EventDetailPage({ params }: { params: { slug: string } }
           <dl className="mt-6 grid gap-4 sm:grid-cols-2">
             <Info icon="calendar" label="Date">{fullDate(event.startsAt)}</Info>
             <Info icon="clock" label="Horaire">{timeRange(event.startsAt, event.endsAt)}</Info>
-            <Info icon="map-pin" label="Lieu">{event.locationLabel}</Info>
+            <Info icon="map-pin" label="Lieu">{place}</Info>
             <Info icon="users" label="Organisateur">{event.organizer}</Info>
             {event.capacity && <Info icon="users" label="Capacité">{event.capacity} personnes</Info>}
             {event.phone && <Info icon="phone" label="Téléphone">{event.phone}</Info>}

@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { guardApi } from "@/lib/auth/apiGuard";
 import { PERMISSIONS } from "@/lib/rbac";
 import { addAuditLog } from "@/lib/audit";
+import { publishChange } from "@/lib/publish";
 import { setEventStatus } from "@/lib/repo/events";
 import type { EventStatus } from "@/data/demo";
 
@@ -23,8 +24,9 @@ export async function PATCH(req: Request, { params }: { params: { id: string } }
     return NextResponse.json({ data: null, error: "Statut invalide." }, { status: 400 });
   }
 
-  const ok = await setEventStatus(params.id, status as EventStatus);
-  if (!ok) {
+  const change = await publishChange(() => setEventStatus(params.id, status as EventStatus));
+  if ("response" in change) return change.response;
+  if (!change.result) {
     return NextResponse.json({ data: null, error: "Événement introuvable." }, { status: 404 });
   }
 
