@@ -40,6 +40,30 @@ export function fullDate(iso: string) {
   });
 }
 
+/** Date courte à l'heure du Congo, ex. « 5 mars 2026 ». */
+export function shortDate(iso: string) {
+  return new Date(iso).toLocaleDateString("fr-FR", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: TIME_ZONE,
+  });
+}
+
+/** ISO → mois "YYYY-MM" à l'heure du Congo. */
+export function monthKey(iso: string) {
+  return new Date(+new Date(iso) + CONGO_OFFSET_MS).toISOString().slice(0, 7);
+}
+
+/** "YYYY-MM" → libellé court, ex. « juin 26 ». */
+export function monthLabel(month: string) {
+  return new Date(`${month}-01T00:00:00Z`).toLocaleDateString("fr-FR", {
+    month: "short",
+    year: "2-digit",
+    timeZone: "UTC",
+  });
+}
+
 /** Liens de contact direct (objectif « contacter en 1 clic »). */
 export const telLink = (phone: string) => `tel:${phone.replace(/\s/g, "")}`;
 export const whatsappLink = (phone: string) => `https://wa.me/${phone.replace(/[^0-9]/g, "")}`;

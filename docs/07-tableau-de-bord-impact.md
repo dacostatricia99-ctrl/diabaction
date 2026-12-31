@@ -1,5 +1,11 @@
 # 07 — Tableau de bord d'impact
 
+> **État actuel** : centres actifs, départements couverts et événements sont comptés
+> à partir des contenus publiés. Dépistages, participants, enfants, membres et professionnels formés sont
+> des totaux nationaux cumulés saisis dans `/admin/indicateurs` ; sans saisie, l'écran affiche
+> « Non renseigné ». Seul le filtre de période existe, et il ne porte que sur les événements. Le reste
+> de ce document décrit la cible.
+
 ## 1. Indicateurs affichés
 
 | Indicateur | Clé `metrics.key` | Source / calcul |

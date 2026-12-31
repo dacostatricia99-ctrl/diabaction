@@ -1,58 +1,59 @@
 import { dbEnabled, prisma } from "@/lib/db";
-import { metricsDemo } from "@/data/demo";
+import { manualMetrics, type ManualMetricKey } from "@/data/impact";
 
-// Repository Indicateurs — table `metrics` (lignes nationales : departmentId null)
-// si la persistance est active, sinon overlay mémoire (repli démo). Les libellés
-// restent côté code (`metricsDemo`) ; la base ne stocke que clé/valeur/période.
+// Repository Indicateurs saisis — table `metrics` si la persistance est active,
+// sinon mémoire. Un indicateur jamais saisi vaut `null` : aucune valeur par défaut.
 
-export type MetricRow = { key: string; label: string; value: number };
+export type MetricRow = {
+  key: ManualMetricKey;
+  label: string;
+  value: number | null;
+  asOf: string | null; // ISO — date de validation
+};
 
-const LABELS = new Map(metricsDemo.map((m) => [m.key, m.label] as const));
-const label = (key: string) => LABELS.get(key) ?? key;
+// Marque les totaux cumulés. Les lignes d'exemple insérées par d'anciens seeds
+// portent une autre période : elles sont donc ignorées.
+const CUMULATIVE_START = new Date("2000-01-01T00:00:00Z");
+const current = { departmentId: null, periodStart: CUMULATIVE_START, deletedAt: null };
 
-const g = globalThis as Record<string, unknown>;
-function store(): { key: string; value: number }[] {
-  if (!g.__diabMetrics) g.__diabMetrics = metricsDemo.map((m) => ({ key: m.key, value: m.value }));
-  return g.__diabMetrics as { key: string; value: number }[];
-}
+type Entry = { value: number; asOf: string };
+const g = globalThis as { __diabMetrics?: Map<string, Entry> };
+const store = () => (g.__diabMetrics ??= new Map());
 
 export async function listMetrics(): Promise<MetricRow[]> {
+  let entries: Map<string, Entry>;
   if (!dbEnabled()) {
-    return store().map((m) => ({ key: m.key, label: label(m.key), value: m.value }));
+    entries = store();
+  } else {
+    const rows = await prisma.metric.findMany({ where: current, orderBy: { updatedAt: "asc" } });
+    entries = new Map(
+      rows.map((r) => [r.key, { value: Number(r.value), asOf: r.updatedAt.toISOString() }])
+    );
   }
-  try {
-    const rows = await prisma.metric.findMany({
-      where: { departmentId: null, deletedAt: null },
-      orderBy: { periodEnd: "desc" },
-    });
-    // Dernière valeur connue par clé (la plus récente d'abord).
-    const latest = new Map<string, number>();
-    for (const r of rows) if (!latest.has(r.key)) latest.set(r.key, Number(r.value));
-    // Conserve l'ordre d'affichage de référence.
-    return metricsDemo.map((m) => ({ key: m.key, label: m.label, value: latest.get(m.key) ?? m.value }));
-  } catch (err) {
-    console.error("[repo/metrics] repli démo:", err);
-    return metricsDemo.map((m) => ({ key: m.key, label: m.label, value: m.value }));
-  }
+  return manualMetrics.map((m) => ({
+    ...m,
+    value: entries.get(m.key)?.value ?? null,
+    asOf: entries.get(m.key)?.asOf ?? null,
+  }));
 }
 
-/** Met à jour la valeur nationale d'un indicateur. Retourne true si trouvé. */
-export async function updateMetric(key: string, value: number): Promise<boolean> {
-  if (!LABELS.has(key)) return false;
+/** Enregistre un total national cumulé ; `null` le retire du tableau de bord. */
+export async function setMetric(key: ManualMetricKey, value: number | null): Promise<void> {
+  const now = new Date();
   if (!dbEnabled()) {
-    const row = store().find((m) => m.key === key);
-    if (!row) return false;
-    row.value = value;
-    return true;
+    if (value === null) store().delete(key);
+    else store().set(key, { value, asOf: now.toISOString() });
+    return;
   }
-  try {
-    const res = await prisma.metric.updateMany({
-      where: { key, departmentId: null, deletedAt: null },
-      data: { value },
+  const where = { ...current, key };
+  if (value === null) {
+    await prisma.metric.updateMany({ where, data: { deletedAt: now } });
+    return;
+  }
+  const { count } = await prisma.metric.updateMany({ where, data: { value, periodEnd: now } });
+  if (count === 0) {
+    await prisma.metric.create({
+      data: { key, value, periodStart: CUMULATIVE_START, periodEnd: now },
     });
-    return res.count > 0;
-  } catch (err) {
-    console.error("[repo/metrics] maj échouée:", err);
-    return false;
   }
 }

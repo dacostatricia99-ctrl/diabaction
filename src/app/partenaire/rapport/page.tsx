@@ -4,14 +4,9 @@ import { requirePermission } from "@/lib/auth/guards";
 import { PERMISSIONS } from "@/lib/rbac";
 import { addAuditLog } from "@/lib/audit";
 import { Icon } from "@/components/ui/Icon";
-import {
-  impactKpis,
-  departmentRows,
-  departmentsCovered,
-  periods,
-  isPeriodKey,
-  type PeriodKey,
-} from "@/data/impact";
+import { parsePeriod, periodLabel } from "@/data/impact";
+import { getImpact } from "@/lib/repo/impact";
+import { shortDate } from "@/lib/format";
 import { KpiGrid } from "@/components/impact/KpiGrid";
 import { DepartmentTable } from "@/components/impact/DepartmentTable";
 import { PrintButton } from "@/components/impact/PrintButton";
@@ -21,15 +16,13 @@ export const metadata: Metadata = { title: "Rapport d'impact" };
 export default async function PartenaireRapportPage({
   searchParams,
 }: {
-  searchParams: { periode?: string; departement?: string };
+  searchParams: { periode?: string };
 }) {
   const user = await requirePermission(PERMISSIONS.REPORTS_EXPORT, "/partenaire");
 
-  const period: PeriodKey = isPeriodKey(searchParams.periode) ? searchParams.periode : "12m";
-  const department =
-    searchParams.departement && departmentsCovered.includes(searchParams.departement as never)
-      ? searchParams.departement
-      : "all";
+  const period = parsePeriod(searchParams.periode);
+
+  const { kpis, departments } = await getImpact(period);
 
   // La consultation du rapport exportable est auditée.
   await addAuditLog({
@@ -37,13 +30,8 @@ export default async function PartenaireRapportPage({
     actorName: user.name,
     action: "export",
     entity: "reports",
-    changes: { format: "pdf", period, department },
+    changes: { format: "pdf", period },
   });
-
-  const kpis = impactKpis(period, department);
-  const rows = departmentRows(department);
-  const periodLabel = periods.find((p) => p.key === period)?.label ?? "";
-  const generatedAt = new Date().toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
 
   return (
     <div className="mx-auto max-w-3xl">
@@ -59,7 +47,7 @@ export default async function PartenaireRapportPage({
           <p className="text-xs font-semibold uppercase tracking-wide text-primary">Diabaction Congo</p>
           <h1 className="mt-1 text-2xl font-extrabold text-ink">Rapport d'impact</h1>
           <p className="mt-1 text-sm text-ink/60">
-            {periodLabel} · {department === "all" ? "National" : department} · établi le {generatedAt}
+            {periodLabel(period)} · National · établi le {shortDate(new Date().toISOString())}
           </p>
         </header>
 
@@ -70,16 +58,16 @@ export default async function PartenaireRapportPage({
 
         <section className="mb-6">
           <h2 className="mb-3 text-sm font-bold uppercase tracking-wide text-ink/50">
-            Répartition par département
+            Centres par département
           </h2>
-          <DepartmentTable rows={rows} />
+          <DepartmentTable rows={departments} />
         </section>
 
         <footer className="border-t border-line pt-4 text-xs text-ink/60">
           <p className="flex items-start gap-2">
             <Icon name="shield" width={14} height={14} className="mt-0.5 shrink-0" />
-            Programme national avec une capacité renforcée à Brazzaville. Données agrégées, sans
-            information nominative ni médicale individuelle.
+            Centres et événements : contenus publiés sur diabaction.com. Autres indicateurs : totaux
+            nationaux validés par l'équipe. Aucune donnée nominative ni médicale individuelle.
           </p>
         </footer>
       </article>
