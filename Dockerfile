@@ -2,7 +2,7 @@
 # Image de production Diabaction Congo (Next.js 16 + Prisma).
 # Build multi-étapes ; les migrations sont appliquées au démarrage (entrypoint).
 
-FROM node:20-slim AS base
+FROM node:24-slim AS base
 WORKDIR /app
 # OpenSSL est requis par le moteur de requêtes Prisma.
 RUN apt-get update -y && apt-get install -y --no-install-recommends openssl \
