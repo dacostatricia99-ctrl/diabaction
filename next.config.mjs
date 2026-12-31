@@ -27,6 +27,11 @@ const nextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
   },
+  experimental: {
+    // Le build lit la base, souvent limitée à une connexion (pooler Supabase) :
+    // une page à la fois par worker, sinon les requêtes en attente expirent (P2024).
+    staticGenerationMaxConcurrency: 1,
+  },
   async headers() {
     const securityHeaders = [
       { key: "Content-Security-Policy", value: csp },
