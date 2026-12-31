@@ -2,11 +2,11 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { resourceCategoryLabels, resourceFormatLabels, type Resource } from "@/data/demo";
+import { resourceCategoryLabels, resourceFormatLabels, type ResourceSummary } from "@/data/demo";
 
-type Row = Resource & { archived?: boolean };
+type Row = ResourceSummary & { archived?: boolean };
 
-export function ResourcesAdminTable({ initial }: { initial: Resource[] }) {
+export function ResourcesAdminTable({ initial }: { initial: ResourceSummary[] }) {
   const [rows, setRows] = useState<Row[]>(initial);
   const [busy, setBusy] = useState<string | null>(null);
 
@@ -30,6 +30,7 @@ export function ResourcesAdminTable({ initial }: { initial: Resource[] }) {
             <th className="px-4 py-3">Ressource</th>
             <th className="px-4 py-3">Catégorie</th>
             <th className="px-4 py-3">Format</th>
+            <th className="px-4 py-3">Contenu</th>
             <th className="px-4 py-3">Hors-ligne</th>
             <th className="px-4 py-3 text-right">Actions</th>
           </tr>
@@ -40,6 +41,13 @@ export function ResourcesAdminTable({ initial }: { initial: Resource[] }) {
               <td className="px-4 py-3 font-medium text-ink">{r.title}</td>
               <td className="px-4 py-3 text-ink/70">{resourceCategoryLabels[r.category]}</td>
               <td className="px-4 py-3 text-ink/70">{resourceFormatLabels[r.format]}</td>
+              <td className="px-4 py-3">
+                {r.hasContent ? (
+                  <span className="badge-success">En ligne</span>
+                ) : (
+                  <span className="badge bg-accent-soft text-accent">À rédiger</span>
+                )}
+              </td>
               <td className="px-4 py-3 text-ink/70">{r.availableOffline ? "Oui" : "—"}</td>
               <td className="px-4 py-3 text-right">
                 {r.archived ? (

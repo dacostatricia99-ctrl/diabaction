@@ -90,6 +90,30 @@ self.addEventListener("fetch", (event) => {
   }
 });
 
+// ── Fiche « Hors ligne » (components/resources/SaveOffline) ──────────────────
+// Ouverte par un lien du site, une fiche ne passe pas par une navigation complète :
+// on garde ici sa page et les fichiers dont elle a besoin.
+async function savePage(path) {
+  const res = await fetch(path);
+  if (!res.ok) return;
+  const cache = await caches.open(RUNTIME_CACHE);
+  const html = await res.clone().text();
+  await cache.put(path, res);
+  const assets = new Set(html.match(/\/_next\/static\/[^"'\\\s)]+/g) || []);
+  await Promise.all(
+    [...assets].map(async (a) => {
+      if (!(await cache.match(a))) await cache.add(a).catch(() => {});
+    })
+  );
+}
+
+self.addEventListener("message", (event) => {
+  const { type, path } = event.data || {};
+  if (type === "save-page" && /^\/ressources\/[a-z0-9-]+$/.test(path)) {
+    event.waitUntil(savePage(path).catch(() => {}));
+  }
+});
+
 // ── Notifications push (Lot 6) ───────────────────────────────────────────────
 self.addEventListener("push", (event) => {
   let data = {};

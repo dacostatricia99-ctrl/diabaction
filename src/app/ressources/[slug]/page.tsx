@@ -1,9 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { resourceCategoryLabels, resourceFormatLabels } from "@/data/demo";
+import { resourceCategoryLabels, resourceFormatLabels, type ResourceFormat } from "@/data/demo";
 import { getResource, listResources } from "@/lib/repo/resources";
 import { Icon } from "@/components/ui/Icon";
+import { SaveOffline } from "@/components/resources/SaveOffline";
+import { RichText } from "@/components/ui/RichText";
+
+const mediaLabels: Record<ResourceFormat, string> = {
+  article: "Ouvrir le document",
+  video: "Voir la vidéo",
+  infographie: "Voir l'infographie",
+  pdf: "Ouvrir le PDF",
+};
 
 // Rafraîchi à chaque écriture admin (publishChange) ; délai de secours sinon.
 export const revalidate = 300;
@@ -24,6 +33,7 @@ export default async function ResourceDetailPage({ params }: { params: Promise<{
 
   return (
     <div className="container-page max-w-3xl py-8">
+      {resource.availableOffline && <SaveOffline path={`/ressources/${resource.slug}`} />}
       <Link href="/ressources" className="text-sm font-semibold text-primary">
         ← Toutes les ressources
       </Link>
@@ -41,16 +51,18 @@ export default async function ResourceDetailPage({ params }: { params: Promise<{
       <h1 className="mt-3 text-2xl font-extrabold text-ink">{resource.title}</h1>
       <p className="mt-3 text-lg text-ink/75">{resource.summary}</p>
 
-      <div className="mt-6 rounded-card bg-white p-6 text-ink/80 shadow-card">
-        <p>
-          Le contenu détaillé de cette ressource ({resourceFormatLabels[resource.format].toLowerCase()})
-          sera affiché ici. Dans la version connectée à l'API, l'article, la vidéo, l'infographie ou
-          le PDF est chargé depuis la base de ressources éducatives.
-        </p>
-        <p className="mt-3">
-          Pour toute question, vous pouvez{" "}
+      <div className="mt-6 space-y-6 rounded-card bg-white p-6 text-ink/80 shadow-card">
+        {resource.body && <RichText source={resource.body} />}
+        {resource.mediaUrl && (
+          <a href={resource.mediaUrl} target="_blank" rel="noopener noreferrer" className="btn-primary">
+            {mediaLabels[resource.format]} <Icon name="arrow" width={18} height={18} />
+          </a>
+        )}
+        {!resource.body && !resource.mediaUrl && <p>Cette ressource est en cours de rédaction. Revenez bientôt.</p>}
+        <p className="border-t border-line pt-4 text-sm">
+          Ces informations ne remplacent pas l'avis d'un professionnel de santé. Une question ?{" "}
           <Link href="/contact" className="font-semibold text-primary">
-            contacter l'association
+            Contactez l'association
           </Link>
           .
         </p>

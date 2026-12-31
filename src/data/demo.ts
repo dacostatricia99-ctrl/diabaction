@@ -82,7 +82,12 @@ export type Resource = {
   summary: string;
   readingTime?: string;
   availableOffline: boolean;
+  body?: string; // mise en forme : voir components/ui/RichText
+  mediaUrl?: string; // vidéo, PDF ou image hébergés ailleurs
 };
+
+/** Ressource telle que listée : sans son texte, pour des pages légères. */
+export type ResourceSummary = Omit<Resource, "body" | "mediaUrl"> & { hasContent: boolean };
 
 export const departments = [
   "Brazzaville",

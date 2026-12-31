@@ -193,7 +193,7 @@ CREATE TABLE educational_resources (
   category resource_category NOT NULL,
   format resource_format NOT NULL,
   summary text,
-  body text,                              -- article (markdown) ou description
+  body text,                              -- texte (mise en forme : ui/RichText)
   media_url text,                         -- vidéo / pdf / infographie
   cover_url text,
   is_professional boolean NOT NULL DEFAULT false, -- réservé ROLE_HEALTH_PROFESSIONAL

@@ -141,6 +141,17 @@ export function parseProductInput(body: Record<string, unknown>): Parsed<Product
   };
 }
 
+const MAX_BODY = 50_000;
+
+/** Lien externe : https uniquement (jamais javascript: ni http). */
+function isHttpsUrl(value: string): boolean {
+  try {
+    return new URL(value).protocol === "https:";
+  } catch {
+    return false;
+  }
+}
+
 export function parseResourceInput(body: Record<string, unknown>): Parsed<ResourceInput> {
   const title = str(body.title);
   if (!title) return { error: "Le titre est requis." };
@@ -149,6 +160,10 @@ export function parseResourceInput(body: Record<string, unknown>): Parsed<Resour
   const format = str(body.format) as ResourceFormat;
   if (!RESOURCE_FORMATS.includes(format)) return { error: "Format invalide." };
   const readingTime = str(body.readingTime);
+  const text = str(body.body);
+  if (text.length > MAX_BODY) return { error: "Le contenu est trop long (50 000 caractères maximum)." };
+  const mediaUrl = str(body.mediaUrl);
+  if (mediaUrl && !isHttpsUrl(mediaUrl)) return { error: "Le lien doit être une adresse complète commençant par https://" };
   return {
     input: {
       title,
@@ -157,6 +172,8 @@ export function parseResourceInput(body: Record<string, unknown>): Parsed<Resour
       summary: str(body.summary),
       readingTime: readingTime || undefined,
       availableOffline: bool(body.availableOffline),
+      body: text || undefined,
+      mediaUrl: mediaUrl || undefined,
     },
   };
 }

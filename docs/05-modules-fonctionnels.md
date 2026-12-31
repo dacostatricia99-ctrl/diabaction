@@ -46,7 +46,8 @@ Affiche : mission, avantages de l'adhésion, modalités d'inscription, montant d
 ### A.7 Ressources éducatives
 - **Catégories** : nutrition, activité physique, prévention des complications, diabète gestationnel, diabète chez l'enfant, santé mentale.
 - **Formats** : articles, vidéos, infographies, PDF.
-- Ressources marquables « disponible hors ligne ». Ressources `is_professional` masquées au public (réservées HEALTH_PRO).
+- Contenu rédigé dans l'admin (intertitres, listes, gras, liens ; rendu par `components/ui/RichText`), avec un lien facultatif vers une vidéo, un PDF ou une image hébergés ailleurs.
+- Ressources marquables « disponible hors ligne » : la fiche est gardée par le service worker dès sa première ouverture. Ressources `is_professional` masquées au public (réservées HEALTH_PRO).
 
 ### A.8 Contact
 Téléphone (tap-to-call), WhatsApp (deep-link), e-mail, formulaire. Accessible en 1 clic depuis toute page (objectif « contacter en un clic »).

@@ -2,6 +2,7 @@ import { dbEnabled, prisma } from "@/lib/db";
 import {
   resources as demoResources,
   type Resource,
+  type ResourceSummary,
   type ResourceCategory,
   type ResourceFormat,
 } from "@/data/demo";
@@ -19,6 +20,8 @@ export type ResourceInput = {
   summary: string;
   readingTime?: string;
   availableOffline: boolean;
+  body?: string;
+  mediaUrl?: string;
 };
 
 function store(): StoredResource[] {
@@ -33,6 +36,8 @@ function dbData(input: ResourceInput) {
     summary: input.summary,
     readingTime: input.readingTime ?? null,
     availableOffline: input.availableOffline,
+    body: input.body ?? null,
+    mediaUrl: input.mediaUrl ?? null,
   };
 }
 
@@ -44,6 +49,8 @@ type DbResource = {
   summary: string | null;
   readingTime: string | null;
   availableOffline: boolean;
+  body: string | null;
+  mediaUrl: string | null;
 };
 
 function toResource(r: DbResource): Resource {
@@ -55,16 +62,22 @@ function toResource(r: DbResource): Resource {
     summary: r.summary ?? "",
     readingTime: r.readingTime ?? undefined,
     availableOffline: r.availableOffline,
+    body: r.body ?? undefined,
+    mediaUrl: r.mediaUrl ?? undefined,
   };
 }
 
-export async function listResources(): Promise<Resource[]> {
-  if (!dbEnabled()) return store().filter((r) => !r.archived);
+function toSummary({ body, mediaUrl, ...rest }: Resource): ResourceSummary {
+  return { ...rest, hasContent: Boolean(body || mediaUrl) };
+}
+
+export async function listResources(): Promise<ResourceSummary[]> {
+  if (!dbEnabled()) return store().filter((r) => !r.archived).map(toSummary);
   const rows = await prisma.educationalResource.findMany({
     where: { deletedAt: null },
     orderBy: { title: "asc" },
   });
-  return rows.map(toResource);
+  return rows.map((r) => toSummary(toResource(r)));
 }
 
 export async function getResource(slug: string): Promise<Resource | undefined> {

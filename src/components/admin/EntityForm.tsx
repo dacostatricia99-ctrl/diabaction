@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import type { FieldDef } from "@/lib/adminForms";
+import { RichTextField } from "@/components/admin/RichTextField";
 
 type Values = Record<string, string | number | boolean>;
 
@@ -73,6 +74,18 @@ export function EntityForm({
                 />
                 <span className="font-semibold text-ink">{f.label}</span>
               </label>
+            );
+          }
+          if (f.type === "richtext") {
+            return (
+              <RichTextField
+                key={f.name}
+                id={id}
+                label={f.label}
+                help={f.help}
+                value={String(values[f.name] ?? "")}
+                onChange={(v) => set(f.name, v)}
+              />
             );
           }
           const wrapCls = `flex flex-col gap-1 text-sm ${f.full || f.type === "textarea" ? "sm:col-span-2" : ""}`;
