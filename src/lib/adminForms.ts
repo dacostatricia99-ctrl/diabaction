@@ -13,7 +13,7 @@ import {
 export type FieldDef = {
   name: string;
   label: string;
-  type: "text" | "email" | "tel" | "number" | "url" | "date" | "datetime-local" | "textarea" | "select" | "checkbox";
+  type: "text" | "email" | "tel" | "number" | "url" | "date" | "datetime-local" | "textarea" | "richtext" | "select" | "checkbox";
   required?: boolean;
   help?: string;
   options?: { value: string; label: string }[];
@@ -90,6 +90,20 @@ export const resourceFields: FieldDef[] = [
   { name: "category", label: "Catégorie", type: "select", required: true, options: opts(resourceCategoryLabels) },
   { name: "format", label: "Format", type: "select", required: true, options: opts(resourceFormatLabels) },
   { name: "summary", label: "Résumé", type: "textarea", full: true },
+  {
+    name: "body",
+    label: "Contenu",
+    type: "richtext",
+    full: true,
+    help: "Laissez une ligne vide entre deux paragraphes. Une adresse https:// devient un lien.",
+  },
+  {
+    name: "mediaUrl",
+    label: "Lien vers la vidéo, le PDF ou l'image",
+    type: "url",
+    full: true,
+    help: "Facultatif. Collez le lien de partage (YouTube, Google Drive…). Il doit être accessible à tous.",
+  },
   { name: "readingTime", label: "Temps de lecture", type: "text", help: "Ex. « 5 min »" },
   { name: "availableOffline", label: "Disponible hors-ligne", type: "checkbox" },
 ];
